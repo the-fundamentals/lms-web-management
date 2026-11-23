@@ -1,8 +1,8 @@
 [tools]
 bun = "latest"
 node = "lts"
-pre-commit = "latest"
 betterleaks = "1.10.1"
+lefthook = "latest"
 
 [hooks]
-postinstall = "pre-commit install && echo '✅ pre-commit hook installed (betterleaks secret scan active)'"
+postinstall = "lefthook install"
