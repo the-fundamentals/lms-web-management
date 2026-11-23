@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as AccountsIndexRouteImport } from './routes/accounts/index'
 import { Route as ClassroomsIndexRouteImport } from './routes/classrooms/index'
 import { Route as ClassroomsClassroomIdRouteRouteImport } from './routes/classrooms/$classroomId/route'
 import { Route as ClassroomsNewRouteImport } from './routes/classrooms/new'
@@ -45,6 +46,11 @@ const OnboardingRoute = OnboardingRouteImport.update({
 const SignInRoute = SignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountsIndexRoute = AccountsIndexRouteImport.update({
+  id: '/accounts/',
+  path: '/accounts/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClassroomsIndexRoute = ClassroomsIndexRouteImport.update({
@@ -166,6 +172,7 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof SignInRoute
   '/classrooms/$classroomId': typeof ClassroomsClassroomIdRouteRouteWithChildren
   '/classrooms/new': typeof ClassroomsNewRoute
+  '/accounts/': typeof AccountsIndexRoute
   '/classrooms/': typeof ClassroomsIndexRoute
   '/classrooms/$classroomId/sessions': typeof ClassroomsClassroomIdSessionsRouteRouteWithChildren
   '/classrooms/$classroomId/settings': typeof ClassroomsClassroomIdSettingsRouteRouteWithChildren
@@ -189,6 +196,7 @@ export interface FileRoutesByTo {
   '/onboarding': typeof OnboardingRoute
   '/sign-in': typeof SignInRoute
   '/classrooms/new': typeof ClassroomsNewRoute
+  '/accounts': typeof AccountsIndexRoute
   '/classrooms': typeof ClassroomsIndexRoute
   '/classrooms/$classroomId/calendar': typeof ClassroomsClassroomIdCalendarRoute
   '/classrooms/$classroomId/weekly': typeof ClassroomsClassroomIdWeeklyRoute
@@ -212,6 +220,7 @@ export interface FileRoutesById {
   '/sign-in': typeof SignInRoute
   '/classrooms/$classroomId': typeof ClassroomsClassroomIdRouteRouteWithChildren
   '/classrooms/new': typeof ClassroomsNewRoute
+  '/accounts/': typeof AccountsIndexRoute
   '/classrooms/': typeof ClassroomsIndexRoute
   '/classrooms/$classroomId/sessions': typeof ClassroomsClassroomIdSessionsRouteRouteWithChildren
   '/classrooms/$classroomId/settings': typeof ClassroomsClassroomIdSettingsRouteRouteWithChildren
@@ -238,6 +247,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/classrooms/$classroomId'
     | '/classrooms/new'
+    | '/accounts/'
     | '/classrooms/'
     | '/classrooms/$classroomId/sessions'
     | '/classrooms/$classroomId/settings'
@@ -261,6 +271,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/sign-in'
     | '/classrooms/new'
+    | '/accounts'
     | '/classrooms'
     | '/classrooms/$classroomId/calendar'
     | '/classrooms/$classroomId/weekly'
@@ -283,6 +294,7 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/classrooms/$classroomId'
     | '/classrooms/new'
+    | '/accounts/'
     | '/classrooms/'
     | '/classrooms/$classroomId/sessions'
     | '/classrooms/$classroomId/settings'
@@ -308,6 +320,7 @@ export interface RootRouteChildren {
   SignInRoute: typeof SignInRoute
   ClassroomsClassroomIdRouteRoute: typeof ClassroomsClassroomIdRouteRouteWithChildren
   ClassroomsNewRoute: typeof ClassroomsNewRoute
+  AccountsIndexRoute: typeof AccountsIndexRoute
   ClassroomsIndexRoute: typeof ClassroomsIndexRoute
 }
 
@@ -332,6 +345,13 @@ declare module '@tanstack/react-router' {
       path: '/sign-in'
       fullPath: '/sign-in'
       preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accounts/': {
+      id: '/accounts/'
+      path: '/accounts'
+      fullPath: '/accounts/'
+      preLoaderRoute: typeof AccountsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/classrooms/': {
@@ -556,6 +576,7 @@ const rootRouteChildren: RootRouteChildren = {
   SignInRoute: SignInRoute,
   ClassroomsClassroomIdRouteRoute: ClassroomsClassroomIdRouteRouteWithChildren,
   ClassroomsNewRoute: ClassroomsNewRoute,
+  AccountsIndexRoute: AccountsIndexRoute,
   ClassroomsIndexRoute: ClassroomsIndexRoute,
 }
 export const routeTree = rootRouteImport

@@ -43,7 +43,7 @@ describe("app shell", () => {
     cleanup();
   });
 
-  it("renders the sidebar chrome with brand and Overview + Classrooms", () => {
+  it("renders the sidebar chrome with brand and Overview + Classrooms + Accounts", () => {
     wrap(
       <AppShell onSignOut={() => undefined} title="Overview" user={user}>
         <div>main</div>
@@ -57,6 +57,7 @@ describe("app shell", () => {
     expect(screen.getByTestId("sidebar-classrooms").getAttribute("href")).toBe(
       "/classrooms",
     );
+    expect(screen.getByTestId("sidebar-accounts").getAttribute("href")).toBe("/accounts");
   });
 
   it("New classroom sidebar control points at /classrooms/new", () => {

@@ -1,0 +1,386 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/dist",
+      "!**/src/generated",
+      "!**/src/routeTree.gen.ts",
+      "!**/aidlc",
+      "!**/.cursor",
+      "!**/.agents",
+      "!**/package-lock.json"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100,
+    "lineEnding": "lf"
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "a11y": {
+        "preset": "recommended"
+      },
+      "complexity": {
+        "preset": "recommended",
+        "noUselessFragments": "warn"
+      },
+      "correctness": {
+        "preset": "recommended",
+        "useExhaustiveDependencies": "warn",
+        "useHookAtTopLevel": "error",
+        "noUnusedImports": "error",
+        "noUnusedVariables": "error",
+        "noUnusedFunctionParameters": "warn"
+      },
+      "performance": {
+        "preset": "recommended"
+      },
+      "security": {
+        "preset": "recommended"
+      },
+      "style": {
+        "preset": "recommended",
+        "useImportType": "error",
+        "useNodejsImportProtocol": "error",
+        "noNonNullAssertion": "warn"
+      },
+      "suspicious": {
+        "preset": "recommended",
+        "noExplicitAny": "warn",
+        "noArrayIndexKey": "warn",
+        "noConsole": {
+          "level": "warn",
+          "options": {
+            "allow": ["warn", "error"]
+          }
+        }
+      },
+      "nursery": {
+        "useTailwindSortedClasses": "off"
+      }
+    },
+    "domains": {
+      "react": "recommended",
+      "test": "recommended"
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "jsxQuoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "all",
+      "arrowParentheses": "always",
+      "bracketSpacing": true,
+      "bracketSameLine": false
+    }
+  },
+  "json": {
+    "formatter": {
+      "trailingCommas": "none"
+    }
+  },
+  "css": {
+    "formatter": {
+      "enabled": true,
+      "indentStyle": "space",
+      "indentWidth": 2,
+      "lineWidth": 100
+    },
+    "linter": {
+      "enabled": true
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.{test,spec}.{ts,tsx}", "**/vitest.config.ts"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noExplicitAny": "off",
+            "noConsole": "off"
+          },
+          "style": {
+            "noNonNullAssertion": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/src/routes/**/*.{ts,tsx}", "**/vite.config.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDefaultExport": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/src/components/ui/**/*.{ts,tsx}"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "useKeyWithClickEvents": "off",
+            "noStaticElementInteractions": "off"
+          },
+          "suspicious": {
+            "noExplicitAny": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/src/features/auth/**/*.{ts,tsx}"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/features/classroom",
+                      "@/features/classroom/**",
+                      "@/features/app-shell",
+                      "@/features/app-shell/**",
+                      "@/features/members",
+                      "@/features/members/**",
+                      "@/features/schedule",
+                      "@/features/schedule/**",
+                      "@/features/payment",
+                      "@/features/payment/**",
+                      "@/features/accounts",
+                      "@/features/accounts/**"
+                    ],
+                    "message": "L1: a feature must not import another feature. Move shared code to src/shared."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/src/features/classroom/**/*.{ts,tsx}"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/features/auth",
+                      "@/features/auth/**",
+                      "@/features/app-shell",
+                      "@/features/app-shell/**",
+                      "@/features/members",
+                      "@/features/members/**",
+                      "@/features/schedule",
+                      "@/features/schedule/**",
+                      "@/features/payment",
+                      "@/features/payment/**",
+                      "@/features/accounts",
+                      "@/features/accounts/**"
+                    ],
+                    "message": "L1: a feature must not import another feature. Move shared code to src/shared."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/src/features/app-shell/**/*.{ts,tsx}"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/features/auth",
+                      "@/features/auth/**",
+                      "@/features/classroom",
+                      "@/features/classroom/**",
+                      "@/features/members",
+                      "@/features/members/**",
+                      "@/features/schedule",
+                      "@/features/schedule/**",
+                      "@/features/payment",
+                      "@/features/payment/**",
+                      "@/features/accounts",
+                      "@/features/accounts/**"
+                    ],
+                    "message": "L1: a feature must not import another feature. Move shared code to src/shared."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/src/features/members/**/*.{ts,tsx}"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/features/auth",
+                      "@/features/auth/**",
+                      "@/features/classroom",
+                      "@/features/classroom/**",
+                      "@/features/app-shell",
+                      "@/features/app-shell/**",
+                      "@/features/schedule",
+                      "@/features/schedule/**",
+                      "@/features/payment",
+                      "@/features/payment/**",
+                      "@/features/accounts",
+                      "@/features/accounts/**"
+                    ],
+                    "message": "L1: a feature must not import another feature. Move shared code to src/shared."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/src/features/schedule/**/*.{ts,tsx}"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/features/auth",
+                      "@/features/auth/**",
+                      "@/features/classroom",
+                      "@/features/classroom/**",
+                      "@/features/app-shell",
+                      "@/features/app-shell/**",
+                      "@/features/members",
+                      "@/features/members/**",
+                      "@/features/payment",
+                      "@/features/payment/**",
+                      "@/features/accounts",
+                      "@/features/accounts/**"
+                    ],
+                    "message": "L1: a feature must not import another feature. Move shared code to src/shared."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/src/features/payment/**/*.{ts,tsx}"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/features/auth",
+                      "@/features/auth/**",
+                      "@/features/classroom",
+                      "@/features/classroom/**",
+                      "@/features/app-shell",
+                      "@/features/app-shell/**",
+                      "@/features/members",
+                      "@/features/members/**",
+                      "@/features/schedule",
+                      "@/features/schedule/**",
+                      "@/features/accounts",
+                      "@/features/accounts/**"
+                    ],
+                    "message": "L1: a feature must not import another feature. Move shared code to src/shared."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/src/features/accounts/**/*.{ts,tsx}"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/features/auth",
+                      "@/features/auth/**",
+                      "@/features/classroom",
+                      "@/features/classroom/**",
+                      "@/features/app-shell",
+                      "@/features/app-shell/**",
+                      "@/features/members",
+                      "@/features/members/**",
+                      "@/features/schedule",
+                      "@/features/schedule/**",
+                      "@/features/payment",
+                      "@/features/payment/**"
+                    ],
+                    "message": "L1: a feature must not import another feature. Move shared code to src/shared."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { BookOpen, LayoutDashboard, Plus } from "lucide-react";
+import { BookOpen, LayoutDashboard, Plus, Users } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -25,6 +25,7 @@ export function AppSidebar({ onSignOut, user }: AppSidebarProps) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const onOverview = pathname === "/";
   const onClassrooms = pathname === "/classrooms" || pathname.startsWith("/classrooms/");
+  const onAccounts = pathname === "/accounts" || pathname.startsWith("/accounts/");
 
   return (
     <Sidebar collapsible="none" data-testid="app-sidebar">
@@ -78,6 +79,14 @@ export function AppSidebar({ onSignOut, user }: AppSidebarProps) {
                   <Link data-testid="sidebar-classrooms" to="/classrooms">
                     <BookOpen aria-hidden />
                     <span>Classrooms</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={onAccounts}>
+                  <Link data-testid="sidebar-accounts" to="/accounts">
+                    <Users aria-hidden />
+                    <span>Accounts</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

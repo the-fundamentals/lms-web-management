@@ -3,6 +3,7 @@ import { getAccessToken } from "../../../shared/api/token";
 import {
   bearerAction,
   clearSignedInUser,
+  cognitoSignoutRedirectArgs,
   markSignedOutByServer,
   onSigninCallback,
   readOidcConfig,
@@ -137,5 +138,14 @@ describe("session", () => {
       expect(message.includes(authority)).toBe(false);
       expect(message.includes(clientId)).toBe(false);
     }
+  });
+
+  it("Cognito sign-out args include client_id and logout_uri for Hosted UI /logout", () => {
+    const args = cognitoSignoutRedirectArgs("client-marker", "https://app.example/sign-in");
+    expect(args.post_logout_redirect_uri).toBe("https://app.example/sign-in");
+    expect(args.extraQueryParams).toEqual({
+      client_id: "client-marker",
+      logout_uri: "https://app.example/sign-in",
+    });
   });
 });

@@ -156,4 +156,9 @@ describe("name form", () => {
     expect(document.querySelector("aside")).toBeNull();
     expect((document.body.textContent ?? "").toLowerCase().includes("sidebar")).toBe(false);
   });
+
+  it("offers Sign out with data-testid sign-out", () => {
+    render(<NameForm onSave={vi.fn()} />);
+    expect(screen.getByTestId("sign-out").textContent).toMatch(/sign out/i);
+  });
 });

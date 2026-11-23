@@ -6,9 +6,14 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "generate:api": "openapi-ts"
+    "generate:api": "openapi-ts",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "check": "biome check ."
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.8",
     "@hey-api/openapi-ts": "^0.99.0",
     "@tanstack/devtools-event-client": "^0.5.1",
     "@tanstack/devtools-vite": "^0.8.6",

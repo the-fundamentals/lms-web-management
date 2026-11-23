@@ -55,6 +55,12 @@ export function registerOidcRemoval(remove: (() => Promise<void>) | null): void 
   removeOidcUser = remove;
 }
 
+/** Drop the local OIDC user without Cognito Hosted UI logout. */
+export async function removeLocalOidcUser(): Promise<void> {
+  if (!removeOidcUser) return;
+  await removeOidcUser();
+}
+
 export function markSignedOutByServer(): void {
   signedOutByServer = true;
   unsavedEntries = true;
@@ -133,10 +139,28 @@ export function readOidcConfig(source?: CognitoEnv) {
   };
 }
 
+/**
+ * Cognito Hosted UI `/logout` requires `client_id` + `logout_uri` (allow-listed).
+ * oidc-client-ts sends OIDC `post_logout_redirect_uri` and omits `client_id` when
+ * `id_token_hint` is present — Cognito then answers "Client does not exist".
+ */
+export function cognitoSignoutRedirectArgs(clientId: string, logoutUri: string) {
+  return {
+    post_logout_redirect_uri: logoutUri,
+    extraQueryParams: {
+      client_id: clientId,
+      logout_uri: logoutUri,
+    },
+  };
+}
+
 function SessionBridge() {
   const auth = useAuth();
+  const clientId = readEnv("VITE_COGNITO_CLIENT_ID");
   useEffect(() => {
-    registerOidcSignOut((redirectUrl) => auth.signoutRedirect({ post_logout_redirect_uri: redirectUrl }));
+    registerOidcSignOut((redirectUrl) =>
+      auth.signoutRedirect(cognitoSignoutRedirectArgs(clientId, redirectUrl)),
+    );
     registerOidcRemoval(() => auth.removeUser());
     const accessToken = auth.user?.access_token ?? "";
     const action = bearerAction({ accessToken, loading: auth.isLoading });
@@ -152,7 +176,7 @@ function SessionBridge() {
       registerOidcSignOut(null);
       registerOidcRemoval(null);
     };
-  }, [auth.isLoading, auth.removeUser, auth.signoutRedirect, auth.user]);
+  }, [auth.isLoading, auth.removeUser, auth.signoutRedirect, auth.user, clientId]);
   return null;
 }
 

@@ -2,7 +2,13 @@ import { createElement } from "react";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getAccessToken } from "../../../shared/api/token";
-import { clearSignedInUser, registerOidcSignOut, rememberSignedInUser } from "../lib/session";
+import {
+  clearSignedInUser,
+  registerOidcRemoval,
+  registerOidcSignOut,
+  rememberSignedInUser,
+  setPageLeave,
+} from "../lib/session";
 import { SignOutButton, signOut } from "./sign-out";
 
 vi.mock("oidc-client-ts", () => {
@@ -37,11 +43,16 @@ describe("sign-out", () => {
   beforeEach(() => {
     clearSignedInUser();
     registerOidcSignOut(null);
+    registerOidcRemoval(null);
+    setPageLeave((path) => {
+      void path;
+    });
   });
 
   afterEach(() => {
     cleanup();
     registerOidcSignOut(null);
+    registerOidcRemoval(null);
     clearSignedInUser();
   });
 
@@ -53,13 +64,29 @@ describe("sign-out", () => {
     expect(getAccessToken()).toBe("");
   });
 
-  it("ends the OIDC session", async () => {
+  it("ends the Cognito Hosted UI session via post_logout /sign-in", async () => {
     const end = vi.fn(() => Promise.resolve());
     registerOidcSignOut(end);
 
     await signOut();
 
     expect(end).toHaveBeenCalledOnce();
+    const redirectUrl = end.mock.calls[0]?.[0] as string;
+    expect(redirectUrl.endsWith("/sign-in")).toBe(true);
+    expect(redirectUrl.includes(accessToken)).toBe(false);
+    expect(redirectUrl.includes(idToken)).toBe(false);
+  });
+
+  it("also removes the local OIDC user after Hosted UI logout returns", async () => {
+    const remove = vi.fn(() => Promise.resolve());
+    const end = vi.fn(() => Promise.resolve());
+    registerOidcRemoval(remove);
+    registerOidcSignOut(end);
+
+    await signOut();
+
+    expect(end).toHaveBeenCalledOnce();
+    expect(remove).toHaveBeenCalledOnce();
   });
 
   it("the destination is /sign-in", async () => {
@@ -68,19 +95,18 @@ describe("sign-out", () => {
     expect(destination).toBe("/sign-in");
   });
 
-  it("the token is not in that URL", async () => {
+  it("falls back to SPA /sign-in when Hosted UI logout is not wired", async () => {
     rememberSignedInUser(accessToken, idToken);
-    let redirectUrl = "";
-    registerOidcSignOut((url) => {
-      redirectUrl = url;
-      return Promise.resolve();
+    let left = "";
+    setPageLeave((path) => {
+      left = path;
     });
 
     await signOut();
 
-    expect(redirectUrl.endsWith("/sign-in")).toBe(true);
-    expect(redirectUrl.includes(accessToken)).toBe(false);
-    expect(redirectUrl.includes(idToken)).toBe(false);
+    expect(left).toBe("/sign-in");
+    expect(left.includes(accessToken)).toBe(false);
+    expect(left.includes(idToken)).toBe(false);
   });
 
   it("the button has data-testid sign-out", () => {

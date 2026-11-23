@@ -16,6 +16,7 @@ import { uploadPublicAvatar } from "../lib/upload-public-avatar";
 import { leaveFor, markSignedOutByServer } from "../lib/session";
 import { AuthShell } from "./auth-shell";
 import { SignInScreen } from "./sign-in-screen";
+import { SignOutButton, signOut } from "./sign-out";
 
 export type NameSave = {
   avatarKey: string;
@@ -319,6 +320,16 @@ export function NameForm({ avatarKey: initialAvatarKey, onSave }: NameFormProps)
           <Save aria-hidden />
           Save
         </Button>
+
+        {/* Escape hatch while Cognito session is live but profile incomplete — quiet vs Save. */}
+        <SignOutButton
+          className="h-10 w-full"
+          disabled={uploading}
+          onSignOut={() => {
+            void signOut();
+          }}
+          variant="ghost"
+        />
       </form>
     </AuthShell>
   );
