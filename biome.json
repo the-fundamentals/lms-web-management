@@ -17,7 +17,8 @@
       "!**/.cursor",
       "!**/.agents",
       "!**/.vscode",
-      "!**/package-lock.json"
+      "!**/package-lock.json",
+      "!**/bun.lock"
     ]
   },
   "formatter": {

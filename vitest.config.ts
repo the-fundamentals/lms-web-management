@@ -16,7 +16,9 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
-    // Site-wide so a later unit's tests are collected. This unit's run stays `npx vitest run src/components`.
+    // Reuse jsdom per worker instead of once per file (~3× faster on this suite).
+    // Do not set isolate:false — shared DOM/module state flakes integration tests.
+    pool: "vmThreads",
     include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
   },
 });

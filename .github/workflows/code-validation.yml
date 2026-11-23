@@ -1,0 +1,33 @@
+name: Code Validation
+run-name: 🔬 Code Validation for "${{ github.event.head_commit.message || github.sha }}"
+
+on:
+  push:
+    branches:
+      - "**"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  trufflehog-scan:
+    name: 🐗 TruffleHog Secrets Scanning
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Secret Scanning
+        uses: trufflesecurity/trufflehog@d232362a64a09a9e7d58267b8f5acef00ae90e23 # v3.100.0
+        with:
+          # Pin CLI image too — action SHA alone still defaults version to "latest".
+          version: "3.100.0"
+          extra_args: --results=verified,unknown,unverified
