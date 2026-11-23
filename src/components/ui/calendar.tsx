@@ -1,10 +1,10 @@
-import * as React from "react";
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import * as React from "react";
 import {
-  DayPicker,
-  getDefaultClassNames,
   type DayButton,
+  DayPicker,
   type DayPickerProps,
+  getDefaultClassNames,
 } from "react-day-picker";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/shared/lib/cn";
@@ -77,10 +77,7 @@ function Calendar({
           defaultClassNames.weekday,
         ),
         week: cn("mt-2 flex w-full", defaultClassNames.week),
-        week_number_header: cn(
-          "w-(--cell-size) select-none",
-          defaultClassNames.week_number_header,
-        ),
+        week_number_header: cn("w-(--cell-size) select-none", defaultClassNames.week_number_header),
         week_number: cn(
           "text-[0.8rem] text-muted-foreground select-none",
           defaultClassNames.week_number,
@@ -109,27 +106,18 @@ function Calendar({
       }}
       components={{
         Root: ({ className: rootClassName, rootRef, ...rootProps }) => (
-          <div
-            className={cn(rootClassName)}
-            data-slot="calendar"
-            ref={rootRef}
-            {...rootProps}
-          />
+          <div className={cn(rootClassName)} data-slot="calendar" ref={rootRef} {...rootProps} />
         ),
         Chevron: ({ className: chevronClassName, orientation, ...chevronProps }) => {
           if (orientation === "left") {
-            return (
-              <ChevronLeftIcon className={cn("size-4", chevronClassName)} {...chevronProps} />
-            );
+            return <ChevronLeftIcon className={cn("size-4", chevronClassName)} {...chevronProps} />;
           }
           if (orientation === "right") {
             return (
               <ChevronRightIcon className={cn("size-4", chevronClassName)} {...chevronProps} />
             );
           }
-          return (
-            <ChevronDownIcon className={cn("size-4", chevronClassName)} {...chevronProps} />
-          );
+          return <ChevronDownIcon className={cn("size-4", chevronClassName)} {...chevronProps} />;
         },
         DayButton: CalendarDayButton,
         WeekNumber: ({ children, ...weekNumberProps }) => (

@@ -16,6 +16,7 @@
       "!**/aidlc",
       "!**/.cursor",
       "!**/.agents",
+      "!**/.vscode",
       "!**/package-lock.json"
     ]
   },
@@ -39,7 +40,9 @@
     "rules": {
       "preset": "recommended",
       "a11y": {
-        "preset": "recommended"
+        "preset": "recommended",
+        "useSemanticElements": "off",
+        "noSvgWithoutTitle": "warn"
       },
       "complexity": {
         "preset": "recommended",
@@ -102,6 +105,9 @@
     }
   },
   "css": {
+    "parser": {
+      "tailwindDirectives": true
+    },
     "formatter": {
       "enabled": true,
       "indentStyle": "space",
@@ -143,10 +149,27 @@
         "rules": {
           "a11y": {
             "useKeyWithClickEvents": "off",
-            "noStaticElementInteractions": "off"
+            "noStaticElementInteractions": "off",
+            "useFocusableInteractive": "off",
+            "useSemanticElements": "off",
+            "useAriaPropsSupportedByRole": "off"
+          },
+          "correctness": {
+            "noComponentHookFactories": "off"
           },
           "suspicious": {
-            "noExplicitAny": "off"
+            "noExplicitAny": "off",
+            "noDocumentCookie": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/src/shared/ui/section-loading-skeleton.tsx"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noArrayIndexKey": "off"
           }
         }
       }

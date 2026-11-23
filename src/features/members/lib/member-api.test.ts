@@ -7,8 +7,8 @@ import {
   attendanceFilter,
   createMembersBody,
   DEFAULT_ATTENDANCE_PAGE_SIZE,
-  mapMemberRow,
   MAX_ADD_MEMBERS,
+  mapMemberRow,
 } from "./member-api";
 
 vi.mock("@/generated/sdk.gen", () => ({

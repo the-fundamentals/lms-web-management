@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useAuth } from "react-oidc-context";
-import { SignInRoute } from "@/features/auth/components/sign-in-route";
-import { signOut } from "@/features/auth/components/sign-out";
 import { AppShell } from "@/features/app-shell/components/app-shell";
 import { OverviewDashboard } from "@/features/app-shell/components/overview-dashboard";
+import { SignInRoute } from "@/features/auth/components/sign-in-route";
+import { signOut } from "@/features/auth/components/sign-out";
 import { classroomsQueryOptions } from "@/features/classroom/lib/classroom-api";
 import { LoadingScreen } from "@/shared/ui/loading-screen";
 import { RequestStatus } from "@/shared/ui/request-status";

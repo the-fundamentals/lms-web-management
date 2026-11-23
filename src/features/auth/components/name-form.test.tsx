@@ -30,7 +30,9 @@ describe("name form", () => {
 
     expect(screen.getByLabelText("First name")).toBeTruthy();
     expect(screen.getByLabelText("Last name")).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Your name" }).className.includes("type-page")).toBe(true);
+    expect(screen.getByRole("heading", { name: "Your name" }).className.includes("type-page")).toBe(
+      true,
+    );
   });
 
   it("there is no email field", () => {
@@ -62,9 +64,7 @@ describe("name form", () => {
     fireEvent.click(screen.getByTestId("save-name"));
 
     await waitFor(() =>
-      expect(screen.getByRole("alert").textContent?.toLowerCase().includes("last name")).toBe(
-        true,
-      ),
+      expect(screen.getByRole("alert").textContent?.toLowerCase().includes("last name")).toBe(true),
     );
     expect(fieldValue("first-name")).toBe("An");
     expect(fieldValue("last-name")).toBe("");
@@ -118,9 +118,9 @@ describe("name form", () => {
     fireEvent.click(screen.getByTestId("save-name"));
 
     await waitFor(() =>
-      expect(
-        screen.getByRole("alert").textContent?.toLowerCase().includes("profile picture"),
-      ).toBe(true),
+      expect(screen.getByRole("alert").textContent?.toLowerCase().includes("profile picture")).toBe(
+        true,
+      ),
     );
     expect(onSave).not.toHaveBeenCalled();
   });

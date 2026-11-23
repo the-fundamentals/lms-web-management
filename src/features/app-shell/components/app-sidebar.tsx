@@ -12,7 +12,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { BrandMark } from "./brand-mark";
-import { NavUser, type AppShellUser } from "./nav-user";
+import { type AppShellUser, NavUser } from "./nav-user";
 
 export type { AppShellUser };
 

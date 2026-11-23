@@ -14,7 +14,8 @@ export function decideProfileDestination(input: {
 }): ProfileDestination {
   void input.email;
   if (input.status === 200) return { destination: "/" };
-  if (input.status === 404 && input.code === PROFILE_NOT_FOUND) return { destination: "/onboarding" };
+  if (input.status === 404 && input.code === PROFILE_NOT_FOUND)
+    return { destination: "/onboarding" };
   if (input.status === 401) return { destination: "/sign-in", notice: "unsaved" };
   return { error: "The profile could not be loaded." };
 }

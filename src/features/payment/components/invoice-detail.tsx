@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, MoreHorizontal } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -12,7 +13,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,19 +23,19 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import type { ClassroomInvoicePaymentMethod } from "@/generated/types.gen";
 import { classroomMembersQueryOptions } from "@/shared/api/classroom-members";
 import { cn } from "@/shared/lib/cn";
 import { parseMoneyDigits } from "@/shared/lib/money";
 import { RequestStatus, requestFailedMessage } from "@/shared/ui/request-status";
-import type { ClassroomInvoicePaymentMethod } from "@/generated/types.gen";
 import { parseInvoiceLineDescription } from "../lib/invoice-line-description";
 import {
   approveInvoice,
   cancelInvoice,
   completeInvoice,
   fetchInvoice,
-  invoicesQueryKey,
   type InvoiceRow,
+  invoicesQueryKey,
 } from "../lib/payment-api";
 import { formatVnd } from "../lib/vnd";
 
@@ -62,9 +62,9 @@ function groupAttendedStamps(stamps: string[]): { day: string; times: string[] }
       byDay.set(day, []);
       order.push(day);
     }
-    byDay.get(day)!.push(time);
+    byDay.get(day)?.push(time);
   }
-  return order.map((day) => ({ day, times: byDay.get(day)! }));
+  return order.map((day) => ({ day, times: byDay.get(day) ?? [] }));
 }
 
 function InvoiceLineDescription({ description }: { description: string }) {
@@ -82,10 +82,10 @@ function InvoiceLineDescription({ description }: { description: string }) {
           <li className="flex min-w-0 flex-col gap-1.5" key={group.day}>
             <span className="type-secondary text-muted-foreground">{group.day}</span>
             <div className="flex flex-wrap gap-1.5">
-              {group.times.map((time, index) => (
+              {group.times.map((time) => (
                 <span
                   className="rounded-md bg-muted/70 px-2 py-0.5 type-secondary tabular-nums text-foreground"
-                  key={`${group.day}-${time}-${index}`}
+                  key={`${group.day}-${time}`}
                 >
                   {time}
                 </span>
@@ -105,11 +105,7 @@ type InvoiceDetailProps = {
   embedded?: boolean;
 };
 
-export function InvoiceDetail({
-  classroomId,
-  invoiceId,
-  embedded = false,
-}: InvoiceDetailProps) {
+export function InvoiceDetail({ classroomId, invoiceId, embedded = false }: InvoiceDetailProps) {
   const invoiceQuery = useQuery({
     queryKey: [...invoicesQueryKey, classroomId, invoiceId],
     queryFn: () => fetchInvoice(classroomId, invoiceId),
@@ -120,20 +116,16 @@ export function InvoiceDetail({
   const [failure, setFailure] = useState<unknown>(null);
   const [cancelOpen, setCancelOpen] = useState(false);
   const [paidAmount, setPaidAmount] = useState("");
-  const [paymentMethod, setPaymentMethod] =
-    useState<ClassroomInvoicePaymentMethod>("BANK");
+  const [paymentMethod, setPaymentMethod] = useState<ClassroomInvoicePaymentMethod>("BANK");
 
   const invoice = invoiceQuery.data;
   const studentName =
     membersQuery.data?.find((m) => m.id === invoice?.memberId)?.name ??
     invoice?.memberId ??
     "student";
-  const readOnly =
-    invoice?.status === "COMPLETED" || invoice?.status === "CANCELLED";
+  const readOnly = invoice?.status === "COMPLETED" || invoice?.status === "CANCELLED";
   const canCancel = invoice?.status === "DRAFT" || invoice?.status === "APPROVED";
-  const label = invoice
-    ? `${invoice.type} invoice for ${studentName}`
-    : "this invoice";
+  const label = invoice ? `${invoice.type} invoice for ${studentName}` : "this invoice";
 
   const lineCount = invoice?.lines.length ?? 0;
   const totalQty = useMemo(
@@ -203,10 +195,7 @@ export function InvoiceDetail({
           ) : (
             <div className="flex items-start gap-3">
               <Button asChild size="icon" variant="ghost">
-                <Link
-                  params={{ classroomId }}
-                  to="/classrooms/$classroomId/money/invoices"
-                >
+                <Link params={{ classroomId }} to="/classrooms/$classroomId/money/invoices">
                   <ArrowLeft aria-hidden className="size-4" />
                   <span className="sr-only">Back to Invoices</span>
                 </Link>
@@ -247,9 +236,7 @@ export function InvoiceDetail({
                   <div className="min-w-0 flex-1">
                     <InvoiceLineDescription description={line.description} />
                     <p className="mt-2 type-secondary text-muted-foreground">
-                      <span className="font-medium tracking-wide uppercase">
-                        {line.kind}
-                      </span>
+                      <span className="font-medium tracking-wide uppercase">{line.kind}</span>
                       <span aria-hidden className="mx-1.5 text-muted-foreground/40">
                         ·
                       </span>

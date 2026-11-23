@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ClipboardCheck, Pencil, XIcon } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -16,16 +16,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/shared/lib/cn";
 import { requestFailedMessage } from "@/shared/ui/request-status";
+import { sessionQueryOptions, updateSession } from "../lib/session-api";
 import {
   sessionStatusBadgeClass,
   sessionStatusLabel,
   sessionTypeLabel,
 } from "../lib/session-buckets";
-import { sessionQueryOptions, updateSession } from "../lib/session-api";
-import {
-  formatSessionClockRange,
-  sessionDateParts,
-} from "../lib/session-time";
+import { formatSessionClockRange, sessionDateParts } from "../lib/session-time";
 import { SessionAttendance } from "./session-attendance";
 import { SessionCancelDialog } from "./session-cancel-dialog";
 
@@ -76,7 +73,7 @@ export function SessionAttendanceSheet({
   useEffect(() => {
     setEditingName(false);
     setNameFailure(null);
-  }, [sessionId, open]);
+  }, []);
 
   async function saveName() {
     if (!session || nameSaving) return;
@@ -134,10 +131,7 @@ export function SessionAttendanceSheet({
                           className="flex flex-col gap-2 sm:flex-row sm:items-center"
                           data-testid="session-title-block"
                         >
-                          <Label
-                            className="sr-only"
-                            htmlFor={`session-sheet-name-${sessionId}`}
-                          >
+                          <Label className="sr-only" htmlFor={`session-sheet-name-${sessionId}`}>
                             Session name
                           </Label>
                           <Input
@@ -248,9 +242,7 @@ export function SessionAttendanceSheet({
                           data-testid="session-meta-error"
                           variant="destructive"
                         >
-                          <AlertDescription>
-                            {requestFailedMessage(nameFailure)}
-                          </AlertDescription>
+                          <AlertDescription>{requestFailedMessage(nameFailure)}</AlertDescription>
                         </Alert>
                       ) : null}
                     </div>
@@ -261,9 +253,7 @@ export function SessionAttendanceSheet({
               <SessionAttendance
                 classroomId={classroomId}
                 key={sessionId}
-                onRequestCancel={
-                  canCancel ? () => setConfirmCancel(true) : undefined
-                }
+                onRequestCancel={canCancel ? () => setConfirmCancel(true) : undefined}
                 sessionId={sessionId}
               />
             </>

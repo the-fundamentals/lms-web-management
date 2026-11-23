@@ -6,7 +6,7 @@ import { LoadingScreen } from "@/shared/ui/loading-screen";
 import { requestFailedMessage } from "@/shared/ui/request-status";
 import { shellProfileQueryOptions } from "../lib/shell-profile";
 import { AppHeader } from "./app-header";
-import { AppSidebar, type AppShellUser } from "./app-sidebar";
+import { type AppShellUser, AppSidebar } from "./app-sidebar";
 
 type AppShellProps = {
   children: ReactNode;

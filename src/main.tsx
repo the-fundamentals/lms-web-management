@@ -1,6 +1,6 @@
 import { QueryClientProvider } from "@tanstack/react-query";
-import { RouterProvider, createRouter } from "@tanstack/react-router";
-import { StrictMode, useEffect, useState, type ReactNode } from "react";
+import { createRouter, RouterProvider } from "@tanstack/react-router";
+import { type ReactNode, StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { AuthSessionProvider, setPageLeave } from "./features/auth/lib/session";
 import { routeTree } from "./routeTree.gen";

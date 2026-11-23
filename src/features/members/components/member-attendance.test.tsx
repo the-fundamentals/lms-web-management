@@ -19,9 +19,7 @@ vi.mock("@tanstack/react-router", () => ({
     to: string;
   }) => {
     const href =
-      to === "/classrooms/$classroomId/members"
-        ? `/classrooms/${params?.classroomId}/members`
-        : to;
+      to === "/classrooms/$classroomId/members" ? `/classrooms/${params?.classroomId}/members` : to;
     return (
       <a href={href} {...rest}>
         {children}

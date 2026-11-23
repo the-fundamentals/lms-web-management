@@ -131,12 +131,8 @@ describe("session attendance sheet", () => {
     expect(meta).toMatch(/21:00/);
     expect(screen.getByTestId("session-status-banner").textContent).toMatch(/Open/i);
     expect(screen.getByTestId("session-edit-title")).toBeTruthy();
-    expect(screen.getByTestId("session-details").textContent).not.toMatch(
-      /Make-up Lesson/,
-    );
-    expect(screen.getByTestId("session-notes-display").textContent).toMatch(
-      /Bring worksheets/,
-    );
+    expect(screen.getByTestId("session-details").textContent).not.toMatch(/Make-up Lesson/);
+    expect(screen.getByTestId("session-notes-display").textContent).toMatch(/Bring worksheets/);
   });
 
   it("edits session name from the modal header", async () => {

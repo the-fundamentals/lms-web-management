@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { CalendarDays, Plus, RefreshCw } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -10,8 +10,8 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { cn } from "@/shared/lib/cn";
-import { sessionTypeLabel } from "../lib/session-buckets";
 import type { SessionRow } from "../lib/session-api";
+import { sessionTypeLabel } from "../lib/session-buckets";
 import {
   clockHm,
   formatSessionClockRange,
@@ -84,9 +84,7 @@ export function SessionDaySheet({
 
   useEffect(() => {
     if (!open || !date || !scrollRef.current) return;
-    const hour = scrollAnchor
-      ? Math.floor(minutesOfDay(scrollAnchor) / 60)
-      : DEFAULT_SCROLL_HOUR;
+    const hour = scrollAnchor ? Math.floor(minutesOfDay(scrollAnchor) / 60) : DEFAULT_SCROLL_HOUR;
     scrollRef.current.scrollTop = Math.max(0, hour * HOUR_PX - HOUR_PX);
   }, [open, date, scrollAnchor]);
 

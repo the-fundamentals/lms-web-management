@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { MoreHorizontal, UserMinus, UserPlus, Users } from "lucide-react";
+import { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,9 +15,9 @@ import { RequestStatus } from "@/shared/ui/request-status";
 import { SectionLoadingSkeleton } from "@/shared/ui/section-loading-skeleton";
 import {
   activeMembers,
+  type MemberRow,
   membersQueryOptions,
   removeMember,
-  type MemberRow,
 } from "../lib/member-api";
 import { MemberAdd } from "./member-add";
 import { MemberRemoveDialog } from "./member-remove-dialog";
@@ -28,8 +28,8 @@ type MemberListProps = {
 
 function initials(name: string, email: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length >= 2) return `${parts[0]![0]}${parts[1]![0]}`.toUpperCase();
-  if (parts.length === 1 && parts[0]!.length > 0) return parts[0]!.slice(0, 2).toUpperCase();
+  if (parts.length >= 2) return `${parts[0]?.[0]}${parts[1]?.[0]}`.toUpperCase();
+  if (parts.length === 1 && parts[0]?.length > 0) return parts[0]?.slice(0, 2).toUpperCase();
   return email.slice(0, 2).toUpperCase();
 }
 
@@ -121,12 +121,7 @@ export function MemberList({ classroomId }: MemberListProps) {
               Active students in this classroom.
             </p>
           </div>
-          <Button
-            data-testid="add-member"
-            onClick={() => setAddOpen(true)}
-            size="sm"
-            type="button"
-          >
+          <Button data-testid="add-member" onClick={() => setAddOpen(true)} size="sm" type="button">
             <UserPlus aria-hidden />
             Add
           </Button>

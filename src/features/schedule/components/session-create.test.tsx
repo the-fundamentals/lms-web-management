@@ -96,9 +96,6 @@ describe("session create", () => {
     fireEvent.change(screen.getByTestId("session-name"), { target: { value: " Algebra " } });
     fireEvent.click(screen.getByTestId("session-create-save"));
     await waitFor(() => expect(createSession).toHaveBeenCalled());
-    expect(createSession).toHaveBeenCalledWith(
-      "c1",
-      expect.objectContaining({ name: "Algebra" }),
-    );
+    expect(createSession).toHaveBeenCalledWith("c1", expect.objectContaining({ name: "Algebra" }));
   });
 });

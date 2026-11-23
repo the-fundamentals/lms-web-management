@@ -2,10 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Settings2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  classroomMoneyQueryKey,
-  fetchClassroomMoney,
-} from "../lib/payment-api";
+import { classroomMoneyQueryKey, fetchClassroomMoney } from "../lib/payment-api";
 import { formatVnd } from "../lib/vnd";
 
 type PricingSummaryCardProps = {
@@ -20,8 +17,7 @@ export function PricingSummaryCard({ classroomId }: PricingSummaryCardProps) {
   });
 
   const amount = query.data?.basePaymentPlanAmount;
-  const label =
-    query.isPending ? "…" : query.isError ? "—" : formatVnd(amount ?? 0);
+  const label = query.isPending ? "…" : query.isError ? "—" : formatVnd(amount ?? 0);
 
   return (
     <div

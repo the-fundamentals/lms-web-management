@@ -2,8 +2,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { MoneyPricing } from "./money-pricing";
 import { InvoiceDetail } from "./invoice-detail";
+import { MoneyPricing } from "./money-pricing";
 
 const setClassroomBasePaymentPlan = vi.hoisted(() => vi.fn());
 const getClassroomById = vi.hoisted(() => vi.fn());

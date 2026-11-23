@@ -1,4 +1,4 @@
-import { fieldError, type FieldError } from "@/shared/lib/screen-rules";
+import { type FieldError, fieldError } from "@/shared/lib/screen-rules";
 import { preserveTeacherText } from "@/shared/lib/text";
 
 export const CLASSROOM_NAME_MAX = 255;

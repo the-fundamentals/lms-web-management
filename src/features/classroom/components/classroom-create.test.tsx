@@ -62,9 +62,7 @@ describe("classroom create", () => {
     expect(screen.queryByTestId("classroom-plan-amount")).toBeNull();
     expect(screen.getByTestId("classroom-plan-panel").textContent).toContain("150,000");
     fireEvent.click(screen.getByTestId("classroom-plan-toggle"));
-    expect((screen.getByTestId("classroom-plan-amount") as HTMLInputElement).value).toBe(
-      "150,000",
-    );
+    expect((screen.getByTestId("classroom-plan-amount") as HTMLInputElement).value).toBe("150,000");
   });
 
   it("empty submit names the name field and keeps typed values", async () => {

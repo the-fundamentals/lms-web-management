@@ -134,10 +134,7 @@ export function createAdhocInvoiceBody(input: {
 }
 
 /** Missing current plan → 0 VND for display (FR5.4); never copy classroom base. */
-export function currentPlanAmount(
-  plansByMemberId: Map<string, number>,
-  memberId: string,
-): number {
+export function currentPlanAmount(plansByMemberId: Map<string, number>, memberId: string): number {
   return plansByMemberId.get(memberId) ?? 0;
 }
 
@@ -177,14 +174,10 @@ export function mapMemberPick(member: ClassroomMemberRow): MemberPick {
 
 /** ACTIVE students only — Money pricing / invoice create. */
 export function activeStudents(members: ClassroomMemberRow[]): MemberPick[] {
-  return members
-    .filter((m) => m.status === "ACTIVE" && m.role === "STUDENT")
-    .map(mapMemberPick);
+  return members.filter((m) => m.status === "ACTIVE" && m.role === "STUDENT").map(mapMemberPick);
 }
 
-export function mapPaymentPlanRow(
-  plan: ClassroomMemberPaymentPlanResponse,
-): PaymentPlanRow {
+export function mapPaymentPlanRow(plan: ClassroomMemberPaymentPlanResponse): PaymentPlanRow {
   return {
     id: plan.id,
     classroomMemberId: plan.classroomMemberId,
@@ -246,9 +239,7 @@ export async function setClassroomPrice(
   };
 }
 
-export async function listCurrentPaymentPlans(
-  classroomId: string,
-): Promise<PaymentPlanRow[]> {
+export async function listCurrentPaymentPlans(classroomId: string): Promise<PaymentPlanRow[]> {
   const result = await getAllClassroomPaymentPlans({
     path: { classroomId },
     throwOnError: true,
@@ -282,10 +273,7 @@ export async function listInvoices(
   return (result.data ?? []).map(mapInvoiceRow);
 }
 
-export async function fetchInvoice(
-  classroomId: string,
-  invoiceId: string,
-): Promise<InvoiceRow> {
+export async function fetchInvoice(classroomId: string, invoiceId: string): Promise<InvoiceRow> {
   const result = await getClassroomInvoiceById({
     path: { classroomId, invoiceId },
     throwOnError: true,
@@ -315,10 +303,7 @@ export async function createAdhocInvoice(
   return mapInvoiceRow(result.data);
 }
 
-export async function approveInvoice(
-  classroomId: string,
-  invoiceId: string,
-): Promise<InvoiceRow> {
+export async function approveInvoice(classroomId: string, invoiceId: string): Promise<InvoiceRow> {
   const result = await approveClassroomInvoice({
     path: { classroomId, invoiceId },
     throwOnError: true,
@@ -341,10 +326,7 @@ export async function completeInvoice(
   return mapInvoiceRow(result.data);
 }
 
-export async function cancelInvoice(
-  classroomId: string,
-  invoiceId: string,
-): Promise<InvoiceRow> {
+export async function cancelInvoice(classroomId: string, invoiceId: string): Promise<InvoiceRow> {
   const result = await cancelClassroomInvoice({
     path: { classroomId, invoiceId },
     throwOnError: true,

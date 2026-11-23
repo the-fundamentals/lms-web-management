@@ -41,7 +41,19 @@ const MONTH_SHORT = [
 function parseCivilDate(civil: string): { year: string; month: number; day: number } | null {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(civil);
   if (!match) return null;
-  return { year: match[1]!, month: Number(match[2]), day: Number(match[3]) };
+  const year = match[1];
+  const month = match[2];
+  const day = match[3];
+  if (year === undefined || month === undefined || day === undefined) return null;
+  return { year, month: Number(month), day: Number(day) };
+}
+
+function monthName(month: number): string | undefined {
+  return MONTH_NAMES[month - 1];
+}
+
+function monthShort(month: number): string | undefined {
+  return MONTH_SHORT[month - 1];
 }
 
 /** Civil year-month from an ISO instant in GMT+7. */
@@ -63,39 +75,45 @@ export function invoiceGroupingMonthKey(invoice: InvoiceRow): string {
 export function invoiceMonthLabel(key: string): string {
   const match = /^(\d{4})-(\d{2})$/.exec(key);
   if (!match) return key;
+  const year = match[1];
   const month = Number(match[2]);
-  return `${MONTH_NAMES[month - 1]!} ${match[1]}`;
+  const name = monthName(month);
+  if (!year || !name) return key;
+  return `${name} ${year}`;
 }
 
 /** Short month from civil `YYYY-MM-DD`, e.g. `Oct 2026`. */
 export function invoiceBillingMonthLabel(billingStart: string): string {
   const parsed = parseCivilDate(billingStart);
   if (!parsed) return billingStart;
-  return `${MONTH_SHORT[parsed.month - 1]!} ${parsed.year}`;
+  const name = monthShort(parsed.month);
+  if (!name) return billingStart;
+  return `${name} ${parsed.year}`;
 }
 
 /** Civil day short, e.g. `1 Oct`. */
 export function civilDayShort(civil: string): string {
   const parsed = parseCivilDate(civil);
   if (!parsed) return civil;
-  return `${parsed.day} ${MONTH_SHORT[parsed.month - 1]!}`;
+  const name = monthShort(parsed.month);
+  if (!name) return civil;
+  return `${parsed.day} ${name}`;
 }
 
 /** Civil day with year, e.g. `31 Oct 2026`. */
 export function civilDayWithYear(civil: string): string {
   const parsed = parseCivilDate(civil);
   if (!parsed) return civil;
-  return `${parsed.day} ${MONTH_SHORT[parsed.month - 1]!} ${parsed.year}`;
+  const name = monthShort(parsed.month);
+  if (!name) return civil;
+  return `${parsed.day} ${name} ${parsed.year}`;
 }
 
 /**
  * GENERATED billing window for the type badge.
  * Prefer `31 Oct 2026 – 29 Nov 2026` when both ends exist; else month from start.
  */
-export function invoiceBillingWindowLabel(
-  billingStart: string,
-  billingEnd?: string,
-): string {
+export function invoiceBillingWindowLabel(billingStart: string, billingEnd?: string): string {
   if (billingEnd) {
     return `${civilDayWithYear(billingStart)} – ${civilDayWithYear(billingEnd)}`;
   }
@@ -107,7 +125,9 @@ export function invoiceCreatedDayLabel(createdDate: string): string {
   const civil = civilDateInGmt7(createdDate);
   const day = Number(civil.slice(8, 10));
   const month = Number(civil.slice(5, 7));
-  return `${day} ${MONTH_SHORT[month - 1]!}`;
+  const name = monthShort(month);
+  if (!name) return civil;
+  return `${day} ${name}`;
 }
 
 /**

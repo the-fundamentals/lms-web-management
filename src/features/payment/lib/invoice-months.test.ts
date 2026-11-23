@@ -44,9 +44,7 @@ describe("invoice months", () => {
     });
     expect(invoiceGroupingMonthKey(generated)).toBe("2026-10");
     expect(invoiceBillingMonthLabel("2026-10-01")).toBe("Oct 2026");
-    expect(invoiceBillingWindowLabel("2026-10-01", "2026-11-01")).toBe(
-      "1 Oct 2026 – 1 Nov 2026",
-    );
+    expect(invoiceBillingWindowLabel("2026-10-01", "2026-11-01")).toBe("1 Oct 2026 – 1 Nov 2026");
     expect(invoiceRowMeta(generated)).toBe("1 Oct 2026 – 1 Nov 2026");
   });
 

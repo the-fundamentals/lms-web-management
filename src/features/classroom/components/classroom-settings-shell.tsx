@@ -13,8 +13,7 @@ const nav = [
     description: "Name",
     icon: Tag,
     to: "/classrooms/$classroomId/settings" as const,
-    match: (path: string) =>
-      path.endsWith("/settings") || path.endsWith("/settings/"),
+    match: (path: string) => path.endsWith("/settings") || path.endsWith("/settings/"),
   },
   {
     id: "pricing",

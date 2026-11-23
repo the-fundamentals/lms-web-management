@@ -1,7 +1,4 @@
-import type {
-  ClassroomSessionStatus,
-  ClassroomSessionType,
-} from "@/generated/types.gen";
+import type { ClassroomSessionStatus, ClassroomSessionType } from "@/generated/types.gen";
 import { civilDateInGmt7 } from "@/shared/lib/gmt7";
 import { sessionEndInstant, sessionStartInstant } from "./session-time";
 

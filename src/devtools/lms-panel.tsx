@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { lmsDevtoolsEvents, type LmsDevtoolsEvents } from "./lms-events";
+import { type LmsDevtoolsEvents, lmsDevtoolsEvents } from "./lms-events";
 
 type RuntimeStatus = LmsDevtoolsEvents["runtime-status"];
 
@@ -31,7 +31,9 @@ export function LmsDevtoolsPanel() {
   }
 
   return (
-    <div style={{ padding: 12, fontFamily: "ui-monospace, monospace", fontSize: 12, lineHeight: 1.5 }}>
+    <div
+      style={{ padding: 12, fontFamily: "ui-monospace, monospace", fontSize: 12, lineHeight: 1.5 }}
+    >
       <div style={{ marginBottom: 8, fontWeight: 600 }}>LMS runtime</div>
       <div>path: {status.path}</div>
       <Flag label="cognito env" ok={status.cognitoConfigured} />

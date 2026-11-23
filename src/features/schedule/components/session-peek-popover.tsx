@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
 import {
   Ban,
   CheckCircle2,
@@ -10,6 +9,7 @@ import {
   Plus,
   RefreshCw,
 } from "lucide-react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -29,32 +29,23 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { classroomMembersQueryOptions } from "@/shared/api/classroom-members";
 import { cn } from "@/shared/lib/cn";
 import { requestFailedMessage } from "@/shared/ui/request-status";
+import {
+  type AttendanceRow,
+  type SessionRow,
+  sessionAttendancesQueryOptions,
+  updateSession,
+} from "../lib/session-api";
 import {
   sessionChipClass,
   sessionStatusBadgeClass,
   sessionStatusLabel,
   sessionTypeLabel,
 } from "../lib/session-buckets";
-import {
-  sessionAttendancesQueryOptions,
-  updateSession,
-  type AttendanceRow,
-  type SessionRow,
-} from "../lib/session-api";
-import {
-  clockHm,
-  formatSessionClockRange,
-  sessionDateParts,
-} from "../lib/session-time";
+import { clockHm, formatSessionClockRange, sessionDateParts } from "../lib/session-time";
 import { SessionCancelDialog } from "./session-cancel-dialog";
 
 function attendanceMark(
@@ -87,6 +78,7 @@ function PeekAttendanceSummary({
         aria-label="Loading attendance"
         className={cn("pl-0.5", separated ? "mt-2.5 border-t border-border/50 pt-2.5" : "mt-2")}
         data-testid="session-peek-attendance-summary"
+        role="status"
       >
         <div className="grid grid-cols-3 gap-1">
           {[0, 1, 2].map((i) => (
@@ -105,6 +97,7 @@ function PeekAttendanceSummary({
       aria-label={`${attended} attended, ${absent} absent, ${unknown} unknown`}
       className={cn("pl-0.5", separated ? "mt-2.5 border-t border-border/50 pt-2.5" : "mt-2")}
       data-testid="session-peek-attendance-summary"
+      role="status"
     >
       <div className="grid grid-cols-3 gap-1">
         <div className="min-w-0">
@@ -180,11 +173,7 @@ export function SessionPeekPopover({
   const canEditAdhoc = isOpen && !scheduled;
   const showAttendanceSummary = !isCancelled;
   const displayName = session.name?.trim();
-  const clock = formatSessionClockRange(
-    session.sessionDate,
-    session.startTime,
-    session.endTime,
-  );
+  const clock = formatSessionClockRange(session.sessionDate, session.startTime, session.endTime);
 
   // Shared members cache (route-warmed) + session marks — same denominator as attendance modal.
   const membersQuery = useQuery({
@@ -213,8 +202,7 @@ export function SessionPeekPopover({
     return { attended, absent, unknown };
   }, [attendanceQuery.data, membersQuery.data]);
   const attendanceSummaryPending =
-    showAttendanceSummary &&
-    (membersQuery.isPending || attendanceQuery.isPending);
+    showAttendanceSummary && (membersQuery.isPending || attendanceQuery.isPending);
   const date = sessionDateParts(session.sessionDate);
 
   useEffect(() => {
@@ -351,9 +339,7 @@ export function SessionPeekPopover({
                         <span className="sr-only">{sessionTypeLabel(session.type)}</span>
                       </span>
                     </TooltipTrigger>
-                    <TooltipContent side="bottom">
-                      {sessionTypeLabel(session.type)}
-                    </TooltipContent>
+                    <TooltipContent side="bottom">{sessionTypeLabel(session.type)}</TooltipContent>
                   </Tooltip>
                 </TooltipProvider>
                 <div className="min-w-0 flex-1">
@@ -361,8 +347,7 @@ export function SessionPeekPopover({
                     <PopoverTitle
                       className={cn(
                         "type-section tabular-nums leading-tight text-foreground",
-                        session.status === "CANCELLED" &&
-                          "line-through decoration-destructive/50",
+                        session.status === "CANCELLED" && "line-through decoration-destructive/50",
                       )}
                     >
                       {clock}
@@ -521,7 +506,10 @@ export function SessionPeekPopover({
                         <MoreHorizontal aria-hidden className="size-4" />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" data-testid={`session-peek-menu-${session.id}`}>
+                    <DropdownMenuContent
+                      align="end"
+                      data-testid={`session-peek-menu-${session.id}`}
+                    >
                       {canEditAdhoc ? (
                         <DropdownMenuItem
                           data-testid={`session-peek-edit-${session.id}`}

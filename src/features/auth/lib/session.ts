@@ -1,4 +1,4 @@
-import { createElement, useEffect, type ReactNode } from "react";
+import { createElement, type ReactNode, useEffect } from "react";
 import { AuthProvider, useAuth } from "react-oidc-context";
 import { clearAccessToken, getAccessToken, setAccessToken } from "../../../shared/api/token";
 
@@ -80,7 +80,10 @@ export function releaseServerRejection(): void {
   signedOutByServer = false;
 }
 
-export function bearerAction(input: { accessToken: string; loading: boolean }): "remember" | "clear" | "hold" {
+export function bearerAction(input: {
+  accessToken: string;
+  loading: boolean;
+}): "remember" | "clear" | "hold" {
   if (signedOutByServer) return "clear";
   if (input.accessToken.length > 0) return "remember";
   if (!input.loading) return "clear";

@@ -26,7 +26,7 @@ const JS_TO_BY_DAY: RecurrenceByDay[] = [
 
 /** Weekday of a civil YYYY-MM-DD (date-only, no TZ shift). */
 export function civilDateToByDay(civilDate: string): RecurrenceByDay {
-  return JS_TO_BY_DAY[civilToLocalDate(civilDate).getDay()]!;
+  return JS_TO_BY_DAY[civilToLocalDate(civilDate).getDay()] ?? "SUNDAY";
 }
 
 /** True when civil date is on the recurrence weekday and on/after series start. */
@@ -84,8 +84,6 @@ export function matchSessionRecurrence(
   });
   if (matches.length === 0) return undefined;
   if (matches.length === 1) return matches[0];
-  const named = session.name?.trim()
-    ? matches.filter((row) => row.name === session.name)
-    : [];
+  const named = session.name?.trim() ? matches.filter((row) => row.name === session.name) : [];
   return named.length === 1 ? named[0] : undefined;
 }

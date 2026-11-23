@@ -80,14 +80,13 @@ describe("client", () => {
 
   it("the error string does not contain the token", async () => {
     setAccessToken("test-token");
-    stubFetch(
-      () =>
-        Promise.resolve(
-          new Response(JSON.stringify({ message: "upstream failed for test-token" }), {
-            headers: { "Content-Type": "application/json" },
-            status: 500,
-          }),
-        ),
+    stubFetch(() =>
+      Promise.resolve(
+        new Response(JSON.stringify({ message: "upstream failed for test-token" }), {
+          headers: { "Content-Type": "application/json" },
+          status: 500,
+        }),
+      ),
     );
 
     await expect(client.get({ url: "/classrooms" })).rejects.toEqual({

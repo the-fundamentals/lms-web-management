@@ -1,5 +1,5 @@
-import { BookOpen, CalendarClock, Plus, Users } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { BookOpen, CalendarClock, Plus, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {

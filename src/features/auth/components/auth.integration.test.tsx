@@ -28,7 +28,9 @@ const authStore = vi.hoisted(() => {
   const listeners = new Set<() => void>();
   const publish = (next: Auth) => {
     current = next;
-    listeners.forEach((listener) => listener());
+    listeners.forEach((listener) => {
+      listener();
+    });
   };
   return {
     get: () => current,
@@ -203,16 +205,20 @@ describe("auth integration", () => {
     fireEvent.change(screen.getByTestId("avatar-file"), { target: { files: [file] } });
 
     await waitFor(() => {
-      expect(calls.some((call) => call.url === uploadLandingUrl && call.method === "PUT")).toBe(true);
+      expect(calls.some((call) => call.url === uploadLandingUrl && call.method === "PUT")).toBe(
+        true,
+      );
     });
     fireEvent.click(screen.getByTestId("save-name"));
 
     await waitFor(() => {
-      expect(calls.some((call) => call.url.endsWith("/private/profile") && call.method === "PUT")).toBe(
-        true,
-      );
+      expect(
+        calls.some((call) => call.url.endsWith("/private/profile") && call.method === "PUT"),
+      ).toBe(true);
     });
-    const put = calls.find((call) => call.url.endsWith("/private/profile") && call.method === "PUT");
+    const put = calls.find(
+      (call) => call.url.endsWith("/private/profile") && call.method === "PUT",
+    );
     const header = put?.headers.get("X-ID-Token") ?? "";
     const text = document.body.textContent ?? "";
     expect(put?.body.includes("Nguyễn")).toBe(true);

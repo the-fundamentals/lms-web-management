@@ -1,6 +1,6 @@
-import { Fragment, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
+import { Fragment, type ReactNode } from "react";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -38,7 +38,7 @@ export function AppHeader({ title, actions }: AppHeaderProps) {
             {trail.crumbs.map((crumb, index) => {
               const isLast = index === trail.crumbs.length - 1;
               return (
-                <Fragment key={`${crumb.label}-${index}`}>
+                <Fragment key={crumb.to ?? crumb.label}>
                   {index > 0 ? <BreadcrumbSeparator /> : null}
                   <BreadcrumbItem>
                     {isLast || !crumb.to ? (

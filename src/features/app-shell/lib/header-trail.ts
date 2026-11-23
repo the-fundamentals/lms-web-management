@@ -24,10 +24,7 @@ export function headerTrailForPath(pathname: string, pageLabel?: string): Header
 
   if (pathname === "/classrooms" || pathname === "/classrooms/") {
     return {
-      crumbs: [
-        { label: "Management", to: "/" },
-        { label: pageLabel ?? "Classrooms" },
-      ],
+      crumbs: [{ label: "Management", to: "/" }, { label: pageLabel ?? "Classrooms" }],
       showNewClassroom: true,
     };
   }

@@ -18,11 +18,8 @@ vi.mock("@tanstack/react-router", () => ({
     </a>
   ),
   Outlet: () => <div data-testid="settings-outlet-stub">pane</div>,
-  useRouterState: ({
-    select,
-  }: {
-    select: (s: { location: { pathname: string } }) => unknown;
-  }) => select({ location: { pathname: "/classrooms/c1/settings" } }),
+  useRouterState: ({ select }: { select: (s: { location: { pathname: string } }) => unknown }) =>
+    select({ location: { pathname: "/classrooms/c1/settings" } }),
 }));
 
 describe("classroom settings shell", () => {

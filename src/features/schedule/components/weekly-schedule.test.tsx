@@ -61,9 +61,7 @@ describe("weekly schedule", () => {
     // 2026-11-14 = Saturday
     renderWeekly({ embedded: true, initialStartDate: "2026-11-14" });
     await waitFor(() => expect(screen.getByTestId("weekly-form")).toBeTruthy());
-    expect((screen.getByTestId("weekly-start-date") as HTMLInputElement).value).toBe(
-      "2026-11-14",
-    );
+    expect((screen.getByTestId("weekly-start-date") as HTMLInputElement).value).toBe("2026-11-14");
     expect((screen.getByTestId("weekly-day-SATURDAY") as HTMLInputElement).checked).toBe(true);
     expect((screen.getByTestId("weekly-day-MONDAY") as HTMLInputElement).checked).toBe(false);
   });

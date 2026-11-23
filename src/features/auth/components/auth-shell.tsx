@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
 import { School } from "lucide-react";
+import type { ReactNode } from "react";
 import { cn } from "@/shared/lib/cn";
 
 type AuthShellProps = {
@@ -55,14 +55,13 @@ export function AuthShell({ children, description, eyebrow = "Classroom", title 
             >
               <School className="size-5" strokeWidth={1.75} />
             </span>
-            <p className="type-secondary tracking-[0.18em] text-muted-foreground uppercase">{eyebrow}</p>
+            <p className="type-secondary tracking-[0.18em] text-muted-foreground uppercase">
+              {eyebrow}
+            </p>
           </div>
           <div className="flex flex-col gap-3">
             <h1 className="type-page text-foreground">{title}</h1>
-            <span
-              aria-hidden
-              className="h-0.5 w-12 rounded-full bg-primary/70"
-            />
+            <span aria-hidden className="h-0.5 w-12 rounded-full bg-primary/70" />
             {description ? <p className="type-body text-muted-foreground">{description}</p> : null}
           </div>
         </header>

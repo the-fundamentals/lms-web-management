@@ -1,39 +1,29 @@
-import { useEffect, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import {
-  CalendarDays,
-  ChevronDown,
-  ChevronRight,
-  LayoutList,
-  Plus,
-  RefreshCw,
-} from "lucide-react";
+import { CalendarDays, ChevronDown, ChevronRight, LayoutList, Plus, RefreshCw } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/shared/lib/cn";
 import { RequestStatus } from "@/shared/ui/request-status";
 import { SectionLoadingSkeleton } from "@/shared/ui/section-loading-skeleton";
+import { type SessionDateRange, type SessionRow, sessionsQueryOptions } from "../lib/session-api";
 import {
   filterSessionsByStatus,
   overviewBuckets,
-  sessionTypeLabel,
   type SessionBucket,
   type SessionStatusFilter,
+  sessionTypeLabel,
 } from "../lib/session-buckets";
-import {
-  listRangeFromPrefs,
-  readSessionOverviewPrefs,
-  writeSessionOverviewPrefs,
-  type ListGroupsOpen,
-  type SessionOverviewView,
-} from "../lib/session-overview-prefs";
-import { sessionsQueryOptions, type SessionDateRange, type SessionRow } from "../lib/session-api";
 import type { ListRangePreset } from "../lib/session-list-range";
 import {
-  formatSessionClockRange,
-  sessionDateParts,
-} from "../lib/session-time";
+  type ListGroupsOpen,
+  listRangeFromPrefs,
+  readSessionOverviewPrefs,
+  type SessionOverviewView,
+  writeSessionOverviewPrefs,
+} from "../lib/session-overview-prefs";
+import { formatSessionClockRange, sessionDateParts } from "../lib/session-time";
 import { SessionCalendar } from "./session-calendar";
 import { SessionComposeSheet } from "./session-compose-sheet";
 import type { SessionCreateDefaults } from "./session-create";
@@ -123,9 +113,7 @@ function SessionGroup({
                     aria-hidden
                     className={cn(
                       "flex size-10 shrink-0 flex-col items-center justify-center rounded-lg",
-                      scheduled
-                        ? "bg-muted text-foreground"
-                        : "bg-primary/10 text-primary",
+                      scheduled ? "bg-muted text-foreground" : "bg-primary/10 text-primary",
                     )}
                   >
                     <span className="type-section leading-none tabular-nums">{date.day}</span>
@@ -211,8 +199,7 @@ function SessionListView({
   });
   const filtered = filterSessionsByStatus(query.data ?? [], statusFilter);
   const buckets = overviewBuckets(filtered, Date.now());
-  const total =
-    buckets.active.length + buckets.upcoming.length + buckets.past.length;
+  const total = buckets.active.length + buckets.upcoming.length + buckets.past.length;
 
   return (
     <div className="flex flex-col gap-4">
@@ -247,12 +234,7 @@ function SessionListView({
                 Add a one-off session or a weekly recurrence.
               </p>
             </div>
-            <Button
-              data-testid="new-session-empty"
-              onClick={onNew}
-              size="sm"
-              type="button"
-            >
+            <Button data-testid="new-session-empty" onClick={onNew} size="sm" type="button">
               <Plus aria-hidden />
               New session
             </Button>
@@ -264,9 +246,7 @@ function SessionListView({
                 bucket={key}
                 classroomId={classroomId}
                 key={key}
-                onOpenChange={(open) =>
-                  onListGroupsOpenChange({ ...listGroupsOpen, [key]: open })
-                }
+                onOpenChange={(open) => onListGroupsOpenChange({ ...listGroupsOpen, [key]: open })}
                 open={listGroupsOpen[key]}
                 sessions={buckets[key] as SessionRow[]}
                 title={LABELS[key]}
@@ -367,12 +347,7 @@ export function SessionOverview({ classroomId }: SessionOverviewProps) {
             </Button>
           </div>
           <SessionStatusFilterControl onChange={setStatusFilter} value={statusFilter} />
-          <Button
-            data-testid="new-session"
-            onClick={() => openCompose()}
-            size="sm"
-            type="button"
-          >
+          <Button data-testid="new-session" onClick={() => openCompose()} size="sm" type="button">
             <Plus aria-hidden />
             New
           </Button>

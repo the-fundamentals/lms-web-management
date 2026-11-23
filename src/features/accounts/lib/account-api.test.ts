@@ -1,10 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  accountDisplayName,
-  accountListFilter,
-  listAccounts,
-  mapAccountRow,
-} from "./account-api";
+import { accountDisplayName, accountListFilter, listAccounts, mapAccountRow } from "./account-api";
 
 vi.mock("@/generated/sdk.gen", () => ({
   getAllAccounts: vi.fn(),
@@ -65,7 +60,11 @@ describe("listAccounts", () => {
   });
 
   it("posts the filter body and maps rows", async () => {
-    vi.mocked(getAllAccounts).mockResolvedValue({ data: [profile], request: new Request("http://x"), response: new Response() });
+    vi.mocked(getAllAccounts).mockResolvedValue({
+      data: [profile],
+      request: new Request("http://x"),
+      response: new Response(),
+    });
     await expect(listAccounts("ada")).resolves.toEqual([mapAccountRow(profile)]);
     expect(getAllAccounts).toHaveBeenCalledWith({
       body: accountListFilter("ada", 0),

@@ -21,27 +21,32 @@ function block(selector: ":root" | ".dark"): string {
   throw new Error(`Missing ${selector} block`);
 }
 
+/** Biome CSS format lowercases hex; NFR colors are case-insensitive. */
+function expectColor(css: string, property: string, hex: string) {
+  expect(css.toLowerCase()).toContain(`${property}: ${hex.toLowerCase()};`);
+}
+
 describe("theme stylesheet", () => {
   it("the light background and foreground values are in the stylesheet", () => {
     const light = block(":root");
 
-    expect(light).toContain("--background: #F6F1E7;");
-    expect(light).toContain("--foreground: #1F1A14;");
+    expectColor(light, "--background", "#F6F1E7");
+    expectColor(light, "--foreground", "#1F1A14");
   });
 
   it("the light primary value is in the stylesheet", () => {
-    expect(block(":root")).toContain("--primary: #0E6B62;");
+    expectColor(block(":root"), "--primary", "#0E6B62");
   });
 
   it("the dark background and foreground values are in the stylesheet", () => {
     const dark = block(".dark");
 
-    expect(dark).toContain("--background: #1A1714;");
-    expect(dark).toContain("--foreground: #F6F1E7;");
+    expectColor(dark, "--background", "#1A1714");
+    expectColor(dark, "--foreground", "#F6F1E7");
   });
 
   it("the dark primary value is in the stylesheet", () => {
-    expect(block(".dark")).toContain("--primary: #3DADA3;");
+    expectColor(block(".dark"), "--primary", "#3DADA3");
   });
 
   it("the stylesheet names Figtree, Newsreader, and an 8px radius", () => {

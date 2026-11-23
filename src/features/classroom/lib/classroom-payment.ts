@@ -1,5 +1,5 @@
 import type { PaymentPlanType } from "@/generated/types.gen";
-import { fieldError, type FieldError } from "@/shared/lib/screen-rules";
+import { type FieldError, fieldError } from "@/shared/lib/screen-rules";
 
 export const DEFAULT_PAYMENT_PLAN_TYPE: PaymentPlanType = "PER_SESSION";
 
@@ -11,7 +11,10 @@ export type PaymentPlanInvalid = { error: FieldError; ok: false };
 export type PaymentPlanResult = PaymentPlanOk | PaymentPlanInvalid;
 
 /** Amount is smallest currency unit; blank → 0 (free). */
-export function validateBasePaymentPlan(rawAmount: string, type: PaymentPlanType): PaymentPlanResult {
+export function validateBasePaymentPlan(
+  rawAmount: string,
+  type: PaymentPlanType,
+): PaymentPlanResult {
   const values = { amount: rawAmount, type };
   const trimmed = rawAmount.trim();
   if (trimmed.length === 0) {

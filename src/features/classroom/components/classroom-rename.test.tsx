@@ -26,9 +26,7 @@ describe("classroom rename", () => {
 
   it("current name is shown for editing", () => {
     render(<ClassroomRename classroom={classroom} onRenamed={vi.fn()} />);
-    expect((screen.getByTestId("rename-classroom-name") as HTMLInputElement).value).toBe(
-      "Algebra",
-    );
+    expect((screen.getByTestId("rename-classroom-name") as HTMLInputElement).value).toBe("Algebra");
   });
 
   it("empty submit names the name field and keeps typed values", async () => {

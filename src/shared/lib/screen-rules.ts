@@ -6,11 +6,7 @@ export type FieldError = {
   values: FormValues;
 };
 
-export function fieldError(
-  values: FormValues,
-  field: string,
-  message: string,
-): FieldError {
+export function fieldError(values: FormValues, field: string, message: string): FieldError {
   return {
     field,
     message: `${field}: ${message}`,

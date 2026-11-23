@@ -21,6 +21,7 @@ describe("shellUserFromAccountProfile", () => {
   });
 
   it("joins first and last name with email", () => {
+    vi.stubEnv("VITE_PUBLIC_ASSET_BASE_URL", "http://localhost:4566/lms-local-public");
     expect(
       shellUserFromAccountProfile(
         profile({
@@ -57,6 +58,7 @@ describe("shellUserFromAccountProfile", () => {
   });
 
   it("falls back to email when names are blank", () => {
+    vi.stubEnv("VITE_PUBLIC_ASSET_BASE_URL", "http://localhost:4566/lms-local-public");
     expect(
       shellUserFromAccountProfile(
         profile({

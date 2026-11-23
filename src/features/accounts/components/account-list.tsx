@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Search, Users } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/shared/lib/cn";
@@ -8,11 +8,11 @@ import { civilDateInGmt7 } from "@/shared/lib/gmt7";
 import { publicAssetUrl } from "@/shared/lib/public-asset-url";
 import { RequestStatus } from "@/shared/ui/request-status";
 import {
+  type AccountRow,
   accountDisplayName,
   accountsQueryKey,
   DEFAULT_ACCOUNT_PAGE_SIZE,
   listAccounts,
-  type AccountRow,
 } from "../lib/account-api";
 
 function useDebouncedValue(value: string, ms: number): string {
@@ -76,7 +76,7 @@ export function AccountList() {
 
   useEffect(() => {
     setPage(0);
-  }, [debounced]);
+  }, []);
 
   const accountsQuery = useQuery({
     queryKey: [...accountsQueryKey, debounced, page],
@@ -115,9 +115,7 @@ export function AccountList() {
         onRetry={() => {
           void accountsQuery.refetch();
         }}
-        status={
-          accountsQuery.isPending ? "pending" : accountsQuery.isError ? "error" : "success"
-        }
+        status={accountsQuery.isPending ? "pending" : accountsQuery.isError ? "error" : "success"}
         title="Could not load accounts"
       >
         {rows.length === 0 ? (

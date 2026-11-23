@@ -1,6 +1,6 @@
 // The CLI file used React.ComponentProps without importing React.
-import * as React from "react"
-import { cn } from "@/shared/lib/cn"
+import type * as React from "react";
+import { cn } from "@/shared/lib/cn";
 
 function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -10,7 +10,7 @@ function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
       className={cn("animate-pulse rounded-md bg-muted-foreground/8", className)}
       {...props}
     />
-  )
+  );
 }
 
-export { Skeleton }
+export { Skeleton };

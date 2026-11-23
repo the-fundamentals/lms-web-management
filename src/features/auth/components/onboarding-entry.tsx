@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "react-oidc-context";
 import { ErrorScreen } from "../../../shared/ui/error-screen";
 import { LoadingScreen } from "../../../shared/ui/loading-screen";
-import { readSignedInProfile, visibleFailure, type ProfileRead } from "../lib/profile";
+import { type ProfileRead, readSignedInProfile, visibleFailure } from "../lib/profile";
 import { markSignedOutByServer } from "../lib/session";
 import { OnboardingScreen } from "./name-form";
 import { SignInScreen } from "./sign-in-screen";
@@ -15,9 +15,11 @@ type Phase =
 // Session wiring stays in the feature. Route files only render this screen (R-06).
 export function OnboardingEntry({ onSignIn }: { onSignIn?: () => void } = {}) {
   const auth = useAuth();
-  const signIn = onSignIn ?? (() => {
-    void auth.signinRedirect();
-  });
+  const signIn =
+    onSignIn ??
+    (() => {
+      void auth.signinRedirect();
+    });
   const [phase, setPhase] = useState<Phase>({ kind: "pending" });
   const load = useCallback(() => {
     setPhase({ kind: "pending" });
@@ -30,7 +32,8 @@ export function OnboardingEntry({ onSignIn }: { onSignIn?: () => void } = {}) {
     load();
   }, [load]);
 
-  const signedOut = phase.kind === "ready" && !("error" in phase.result) && phase.result.destination === "/sign-in";
+  const signedOut =
+    phase.kind === "ready" && !("error" in phase.result) && phase.result.destination === "/sign-in";
 
   useEffect(() => {
     if (signedOut) markSignedOutByServer();

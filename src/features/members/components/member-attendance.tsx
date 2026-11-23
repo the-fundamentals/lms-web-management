@@ -1,11 +1,11 @@
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { DEFAULT_ATTENDANCE_PAGE_SIZE, memberAttendancesQueryOptions } from "../lib/member-api";
 import { RequestStatus } from "@/shared/ui/request-status";
+import { DEFAULT_ATTENDANCE_PAGE_SIZE, memberAttendancesQueryOptions } from "../lib/member-api";
 
 type MemberAttendanceProps = {
   classroomId: string;
@@ -32,9 +32,7 @@ export function MemberAttendance({ classroomId, memberId }: MemberAttendanceProp
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 flex-col gap-1">
           <p className="type-section text-foreground">Attendance history</p>
-          <p className="type-secondary text-muted-foreground">
-            Session records for this member.
-          </p>
+          <p className="type-secondary text-muted-foreground">Session records for this member.</p>
         </div>
         <Button asChild size="sm" variant="outline">
           <Link
@@ -83,9 +81,7 @@ export function MemberAttendance({ classroomId, memberId }: MemberAttendanceProp
                     <p className="type-body text-foreground">
                       {formatAttendanceDate(row.attendanceDate ?? row.createdDate)}
                     </p>
-                    <p className="type-secondary text-muted-foreground">
-                      Session {row.sessionId}
-                    </p>
+                    <p className="type-secondary text-muted-foreground">Session {row.sessionId}</p>
                   </div>
                   <Badge variant="outline">{row.status}</Badge>
                 </li>
@@ -103,7 +99,10 @@ export function MemberAttendance({ classroomId, memberId }: MemberAttendanceProp
                 <ChevronLeft aria-hidden />
                 Previous
               </Button>
-              <span className="type-secondary text-muted-foreground" data-testid="member-attendance-page">
+              <span
+                className="type-secondary text-muted-foreground"
+                data-testid="member-attendance-page"
+              >
                 Page {page + 1}
               </span>
               <Button

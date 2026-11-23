@@ -2,10 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  DEFAULT_SESSION_STATUS_FILTER,
-  type SessionStatusFilter,
-} from "../lib/session-buckets";
+import { DEFAULT_SESSION_STATUS_FILTER, type SessionStatusFilter } from "../lib/session-buckets";
 import { civilDateToByDay } from "../lib/truncate-calendar";
 import { SessionCalendar } from "./session-calendar";
 
@@ -43,10 +40,7 @@ vi.mock("../lib/session-api", async () => {
   const actual = await vi.importActual<typeof import("../lib/session-api")>("../lib/session-api");
   return {
     ...actual,
-    sessionsQueryOptions: (
-      classroomId: string,
-      range?: { from: string; to: string },
-    ) => ({
+    sessionsQueryOptions: (classroomId: string, range?: { from: string; to: string }) => ({
       queryKey: ["cal", classroomId, range?.from ?? "", range?.to ?? ""],
       queryFn: () => listSessions(classroomId, range),
     }),
@@ -137,9 +131,7 @@ describe("session calendar", () => {
     renderCalendar(WITH_CANCELLED);
     await waitFor(() => expect(screen.getByTestId(`calendar-cell-${date}`)).toBeTruthy());
     expect(screen.getByTestId(`calendar-cell-${date}`).textContent).toContain("09:00");
-    expect(screen.getByTestId("calendar-session-s2").getAttribute("data-status")).toBe(
-      "CANCELLED",
-    );
+    expect(screen.getByTestId("calendar-session-s2").getAttribute("data-status")).toBe("CANCELLED");
   });
 
   it("session chip peek: open shows take attendance + cancel", async () => {
@@ -204,10 +196,42 @@ describe("session calendar", () => {
       },
     ]);
     listClassroomMembers.mockResolvedValue([
-      { id: "m1", classroomId: "c1", accountId: "a1", role: "STUDENT", status: "ACTIVE", email: "a@x", name: "A" },
-      { id: "m2", classroomId: "c1", accountId: "a2", role: "STUDENT", status: "ACTIVE", email: "b@x", name: "B" },
-      { id: "m3", classroomId: "c1", accountId: "a3", role: "STUDENT", status: "ACTIVE", email: "c@x", name: "C" },
-      { id: "m4", classroomId: "c1", accountId: "a4", role: "STUDENT", status: "INACTIVE", email: "d@x", name: "D" },
+      {
+        id: "m1",
+        classroomId: "c1",
+        accountId: "a1",
+        role: "STUDENT",
+        status: "ACTIVE",
+        email: "a@x",
+        name: "A",
+      },
+      {
+        id: "m2",
+        classroomId: "c1",
+        accountId: "a2",
+        role: "STUDENT",
+        status: "ACTIVE",
+        email: "b@x",
+        name: "B",
+      },
+      {
+        id: "m3",
+        classroomId: "c1",
+        accountId: "a3",
+        role: "STUDENT",
+        status: "ACTIVE",
+        email: "c@x",
+        name: "C",
+      },
+      {
+        id: "m4",
+        classroomId: "c1",
+        accountId: "a4",
+        role: "STUDENT",
+        status: "INACTIVE",
+        email: "d@x",
+        name: "D",
+      },
     ]);
     listSessionAttendances.mockResolvedValue([
       { id: "att1", classroomMemberId: "m1", status: "ATTENDED" },

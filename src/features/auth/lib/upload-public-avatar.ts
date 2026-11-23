@@ -5,7 +5,8 @@ import type { UploadToStorageResponse } from "../../../generated/types.gen";
 function readUpload(result: unknown): UploadToStorageResponse | undefined {
   if (typeof result !== "object" || result === null || !("data" in result)) return undefined;
   const data = (result as { data?: UploadToStorageResponse }).data;
-  if (!data || typeof data.uploadUrl !== "string" || typeof data.objectKey !== "string") return undefined;
+  if (!data || typeof data.uploadUrl !== "string" || typeof data.objectKey !== "string")
+    return undefined;
   return data;
 }
 

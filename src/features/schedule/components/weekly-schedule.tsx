@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Link, useBlocker } from "@tanstack/react-router";
 import { ArrowLeft, CircleAlert } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -58,7 +58,7 @@ export function WeeklySchedule({
 
   useEffect(() => {
     onDirtyChange?.(dirty && !savingRef.current);
-  }, [dirty, saving, onDirtyChange]);
+  }, [dirty, onDirtyChange]);
 
   // FR7.4 — page only; compose sheet owns leave prompts when embedded.
   useBlocker({
@@ -93,9 +93,7 @@ export function WeeklySchedule({
   });
 
   function toggleDay(day: RecurrenceByDay) {
-    setByDays((prev) =>
-      prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day],
-    );
+    setByDays((prev) => (prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day]));
   }
 
   const body = (

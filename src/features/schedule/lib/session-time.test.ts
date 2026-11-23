@@ -50,9 +50,7 @@ describe("session time helpers", () => {
       month: "Nov",
       label: "Fri, 13 Nov",
     });
-    expect(formatSessionClockRange("2026-11-13", "21:00:00", "22:30:00")).toBe(
-      "21:00 – 22:30",
-    );
+    expect(formatSessionClockRange("2026-11-13", "21:00:00", "22:30:00")).toBe("21:00 – 22:30");
     expect(formatSessionClockRange("2026-11-13", "22:00:00", "01:00:00")).toBe(
       "22:00 – 01:00 (+1 day)",
     );

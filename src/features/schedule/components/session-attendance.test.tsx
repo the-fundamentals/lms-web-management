@@ -136,9 +136,7 @@ describe("session attendance", () => {
     ]);
     renderAttendance();
     await waitFor(() => expect(screen.getByTestId("session-complete")).toBeTruthy());
-    expect(
-      (screen.getByTestId("session-complete") as HTMLButtonElement).disabled,
-    ).toBe(true);
+    expect((screen.getByTestId("session-complete") as HTMLButtonElement).disabled).toBe(true);
     expect(screen.getByTestId("session-complete-hint")).toBeTruthy();
   });
 
@@ -153,9 +151,7 @@ describe("session attendance", () => {
     ]);
     renderAttendance();
     await waitFor(() => expect(screen.getByTestId("session-complete")).toBeTruthy());
-    expect(
-      (screen.getByTestId("session-complete") as HTMLButtonElement).disabled,
-    ).toBe(false);
+    expect((screen.getByTestId("session-complete") as HTMLButtonElement).disabled).toBe(false);
     fireEvent.click(screen.getByTestId("session-complete"));
     await waitFor(() =>
       expect(screen.getByTestId("session-complete-attendance-warning")).toBeTruthy(),

@@ -8,12 +8,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import type { ClassroomSessionStatus } from "@/generated/types.gen";
 import {
   SESSION_STATUS_FILTER_ORDER,
-  sessionStatusLabel,
   type SessionStatusFilter,
+  sessionStatusLabel,
 } from "../lib/session-buckets";
-import type { ClassroomSessionStatus } from "@/generated/types.gen";
 
 type SessionStatusFilterProps = {
   value: SessionStatusFilter;

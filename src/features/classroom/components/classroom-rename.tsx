@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { CircleAlert, PencilLine, Save } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,7 +9,7 @@ import { preserveTeacherText } from "@/shared/lib/text";
 import { ErrorScreen } from "@/shared/ui/error-screen";
 import { LoadingScreen } from "@/shared/ui/loading-screen";
 import { requestFailedMessage } from "@/shared/ui/request-status";
-import { renameClassroom, type ClassroomRow } from "../lib/classroom-api";
+import { type ClassroomRow, renameClassroom } from "../lib/classroom-api";
 import { validateClassroomName } from "../lib/classroom-name";
 
 type SaveStatus = "form" | "pending" | "error";
@@ -51,7 +51,7 @@ export function ClassroomRename({ classroom, onRenamed }: ClassroomRenameProps) 
     setDraftName(classroom.name);
     // Reset when the loaded classroom identity/name changes — not on every form identity tick.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- intentional classroom sync
-  }, [classroom.id, classroom.name]);
+  }, [classroom.name, form.reset]);
 
   useEffect(() => {
     const askBeforeLeaving = (event: BeforeUnloadEvent) => {
@@ -110,7 +110,11 @@ export function ClassroomRename({ classroom, onRenamed }: ClassroomRenameProps) 
         {(field) => (
           <div className="flex flex-col gap-2">
             <Label className="flex items-center gap-1.5" htmlFor="rename-classroom-name">
-              <PencilLine aria-hidden className="size-3.5 text-muted-foreground" strokeWidth={1.75} />
+              <PencilLine
+                aria-hidden
+                className="size-3.5 text-muted-foreground"
+                strokeWidth={1.75}
+              />
               Name
             </Label>
             <Input
@@ -120,9 +124,7 @@ export function ClassroomRename({ classroom, onRenamed }: ClassroomRenameProps) 
               id="rename-classroom-name"
               name={field.name}
               onBlur={field.handleBlur}
-              onChange={(event) =>
-                field.handleChange(preserveTeacherText(event.target.value))
-              }
+              onChange={(event) => field.handleChange(preserveTeacherText(event.target.value))}
               value={field.state.value}
             />
             {field.state.meta.errorMap.onSubmit ? (

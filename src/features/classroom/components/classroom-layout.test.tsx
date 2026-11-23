@@ -26,7 +26,8 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 
 vi.mock("../lib/classroom-api", async () => {
-  const actual = await vi.importActual<typeof import("../lib/classroom-api")>("../lib/classroom-api");
+  const actual =
+    await vi.importActual<typeof import("../lib/classroom-api")>("../lib/classroom-api");
   return {
     ...actual,
     fetchClassroom: (...args: unknown[]) => fetchClassroom(...args),

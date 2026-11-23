@@ -150,8 +150,7 @@ describe("invoice detail", () => {
           {
             id: "l1",
             kind: "LESSON",
-            description:
-              "Attended dates: 2026-11-14T23:06:53.465975, 2026-11-15T01:14:55.107748",
+            description: "Attended dates: 2026-11-14T23:06:53.465975, 2026-11-15T01:14:55.107748",
             unitPrice: 300000,
             quantity: 2,
             finalAmount: 600000,

@@ -109,8 +109,8 @@ describe("member list", () => {
     await waitFor(() => expect(screen.getByTestId("member-remove-m1")).toBeTruthy());
     fireEvent.click(screen.getByTestId("member-remove-m1"));
     await waitFor(() => expect(screen.getByTestId("member-remove-dialog")).toBeTruthy());
-    expect(
-      screen.getByTestId("member-remove-dialog").textContent?.toLowerCase(),
-    ).toContain("remove ann active");
+    expect(screen.getByTestId("member-remove-dialog").textContent?.toLowerCase()).toContain(
+      "remove ann active",
+    );
   });
 });

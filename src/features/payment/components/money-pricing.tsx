@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { MoreHorizontal } from "lucide-react";
+import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,7 +12,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { classroomMembersQueryOptions } from "@/shared/api/classroom-members";
-import { parseMoneyDigits } from "@/shared/lib/money";
+import { formatMoneyDigits, parseMoneyDigits } from "@/shared/lib/money";
 import { MoneyInput } from "@/shared/ui/money-input";
 import { RequestStatus, requestFailedMessage } from "@/shared/ui/request-status";
 import {
@@ -20,12 +20,11 @@ import {
   classroomMoneyQueryKey,
   fetchClassroomMoney,
   listCurrentPaymentPlans,
+  type PaymentPlanRow,
   paymentPlansQueryKey,
   setClassroomPrice,
   setStudentPrice,
-  type PaymentPlanRow,
 } from "../lib/payment-api";
-import { formatMoneyDigits } from "@/shared/lib/money";
 import { formatVnd } from "../lib/vnd";
 
 type MoneyPricingProps = {
@@ -59,13 +58,9 @@ export function MoneyPricing({ classroomId }: MoneyPricingProps) {
     queryFn: () => listCurrentPaymentPlans(classroomId),
   });
   const membersQuery = useQuery(classroomMembersQueryOptions(classroomId));
-  const students = useMemo(
-    () => activeStudents(membersQuery.data ?? []),
-    [membersQuery.data],
-  );
+  const students = useMemo(() => activeStudents(membersQuery.data ?? []), [membersQuery.data]);
 
-  const pending =
-    moneyQuery.isPending || plansQuery.isPending || membersQuery.isPending;
+  const pending = moneyQuery.isPending || plansQuery.isPending || membersQuery.isPending;
   const error = moneyQuery.error ?? plansQuery.error ?? membersQuery.error;
   const failed = moneyQuery.isError || plansQuery.isError || membersQuery.isError;
 
@@ -87,8 +82,7 @@ export function MoneyPricing({ classroomId }: MoneyPricingProps) {
   const [studentFailure, setStudentFailure] = useState<unknown>(null);
 
   const classroomAmount = moneyQuery.data?.basePaymentPlanAmount ?? 0;
-  const classroomValue =
-    classroomDraft ?? String(moneyQuery.data ? classroomAmount : "");
+  const classroomValue = classroomDraft ?? String(moneyQuery.data ? classroomAmount : "");
   const classroomPreview = parseWholeAmount(classroomValue) ?? classroomAmount;
 
   async function saveClassroomPrice() {
@@ -188,9 +182,7 @@ export function MoneyPricing({ classroomId }: MoneyPricingProps) {
                 >
                   {formatVnd(classroomPreview)}
                   {classroomPreview > 0 ? (
-                    <span className="type-secondary ml-1.5 text-muted-foreground">
-                      / session
-                    </span>
+                    <span className="type-secondary ml-1.5 text-muted-foreground">/ session</span>
                   ) : null}
                 </p>
               </div>
@@ -226,8 +218,7 @@ export function MoneyPricing({ classroomId }: MoneyPricingProps) {
             <div>
               <p className="font-medium text-foreground">Student overrides</p>
               <p className="type-secondary text-muted-foreground">
-                Followers of the classroom default stay in sync. Custom rates apply
-                immediately.
+                Followers of the classroom default stay in sync. Custom rates apply immediately.
               </p>
             </div>
             {students.length === 0 ? (
@@ -254,24 +245,15 @@ export function MoneyPricing({ classroomId }: MoneyPricingProps) {
 
                   const kindBadge =
                     kind === "none" ? (
-                      <Badge
-                        data-testid={`student-price-kind-${student.id}`}
-                        variant="outline"
-                      >
+                      <Badge data-testid={`student-price-kind-${student.id}`} variant="outline">
                         No plan
                       </Badge>
                     ) : kind === "default" ? (
-                      <Badge
-                        data-testid={`student-price-kind-${student.id}`}
-                        variant="secondary"
-                      >
+                      <Badge data-testid={`student-price-kind-${student.id}`} variant="secondary">
                         Matches default
                       </Badge>
                     ) : (
-                      <Badge
-                        data-testid={`student-price-kind-${student.id}`}
-                        variant="default"
-                      >
+                      <Badge data-testid={`student-price-kind-${student.id}`} variant="default">
                         Custom
                       </Badge>
                     );
@@ -330,9 +312,7 @@ export function MoneyPricing({ classroomId }: MoneyPricingProps) {
                               data-testid={`student-price-display-${student.id}`}
                             >
                               {formatMoneyDigits(String(seed))}
-                              <span className="type-secondary ml-1 text-muted-foreground">
-                                VND
-                              </span>
+                              <span className="type-secondary ml-1 text-muted-foreground">VND</span>
                             </span>
                           ) : null}
                           <DropdownMenu>

@@ -47,6 +47,12 @@ export function instantFromGmt7(civilDate: string, clockTime: string): string {
   if (!date || !time) {
     throw new Error("Expected a GMT+7 calendar date and clock time");
   }
-  const shifted = Date.UTC(Number(date[1]), Number(date[2]) - 1, Number(date[3]), Number(time[1]), Number(time[2]));
+  const shifted = Date.UTC(
+    Number(date[1]),
+    Number(date[2]) - 1,
+    Number(date[3]),
+    Number(time[1]),
+    Number(time[2]),
+  );
   return new Date(shifted - GMT7_OFFSET_MS).toISOString();
 }

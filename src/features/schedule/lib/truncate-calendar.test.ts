@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { RecurrenceRow } from "./session-api";
 import {
   civilDateToByDay,
   isCancelledOccurrence,
@@ -6,7 +7,6 @@ import {
   isRecurrenceOccurrence,
   matchSessionRecurrence,
 } from "./truncate-calendar";
-import type { RecurrenceRow } from "./session-api";
 
 function row(partial: Partial<RecurrenceRow> & Pick<RecurrenceRow, "id" | "byDay">): RecurrenceRow {
   return {
@@ -40,15 +40,9 @@ describe("truncate calendar helpers", () => {
   });
 
   it("cancelled = recurrence day on/after cutoff", () => {
-    expect(isCancelledOccurrence("2026-11-26", "THURSDAY", "2026-11-05", "2026-11-26")).toBe(
-      true,
-    );
-    expect(isCancelledOccurrence("2026-11-19", "THURSDAY", "2026-11-05", "2026-11-26")).toBe(
-      false,
-    );
-    expect(isCancelledOccurrence("2026-11-27", "THURSDAY", "2026-11-05", "2026-11-26")).toBe(
-      false,
-    );
+    expect(isCancelledOccurrence("2026-11-26", "THURSDAY", "2026-11-05", "2026-11-26")).toBe(true);
+    expect(isCancelledOccurrence("2026-11-19", "THURSDAY", "2026-11-05", "2026-11-26")).toBe(false);
+    expect(isCancelledOccurrence("2026-11-27", "THURSDAY", "2026-11-05", "2026-11-26")).toBe(false);
   });
 
   it("matchSessionRecurrence picks weekday + clock", () => {

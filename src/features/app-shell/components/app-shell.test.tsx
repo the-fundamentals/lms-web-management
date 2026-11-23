@@ -9,20 +9,16 @@ vi.mock("@/hooks/use-mobile", () => ({
 }));
 
 vi.mock("@tanstack/react-router", () => ({
-  Link: ({
-    children,
-    to,
-    ...rest
-  }: {
-    children?: ReactNode;
-    to: string;
-  }) => (
+  Link: ({ children, to, ...rest }: { children?: ReactNode; to: string }) => (
     <a href={to} {...rest}>
       {children}
     </a>
   ),
-  useRouterState: ({ select }: { select: (state: { location: { pathname: string } }) => unknown }) =>
-    select({ location: { pathname: "/" } }),
+  useRouterState: ({
+    select,
+  }: {
+    select: (state: { location: { pathname: string } }) => unknown;
+  }) => select({ location: { pathname: "/" } }),
 }));
 
 const user = {
@@ -54,9 +50,7 @@ describe("app shell", () => {
     expect(screen.getByTestId("app-sidebar").textContent).toContain("Management");
     expect(screen.getByTestId("brand-mark")).toBeTruthy();
     expect(screen.getByTestId("sidebar-overview").getAttribute("href")).toBe("/");
-    expect(screen.getByTestId("sidebar-classrooms").getAttribute("href")).toBe(
-      "/classrooms",
-    );
+    expect(screen.getByTestId("sidebar-classrooms").getAttribute("href")).toBe("/classrooms");
     expect(screen.getByTestId("sidebar-accounts").getAttribute("href")).toBe("/accounts");
   });
 
@@ -78,9 +72,7 @@ describe("app shell", () => {
       </AppShell>,
     );
     expect(screen.getByTestId("app-header-trail").textContent).toContain("Overview");
-    expect(screen.getByTestId("header-new-classroom").getAttribute("href")).toBe(
-      "/classrooms/new",
-    );
+    expect(screen.getByTestId("header-new-classroom").getAttribute("href")).toBe("/classrooms/new");
     expect(screen.queryByTestId("sidebar-trigger")).toBeNull();
   });
 

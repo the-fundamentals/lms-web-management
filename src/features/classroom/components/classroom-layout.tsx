@@ -1,21 +1,14 @@
-import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
-import {
-  BookOpen,
-  CalendarDays,
-  LayoutDashboard,
-  Settings2,
-  Users,
-  Wallet,
-} from "lucide-react";
+import { BookOpen, CalendarDays, LayoutDashboard, Settings2, Users, Wallet } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/shared/lib/cn";
 import { publicAssetUrl } from "@/shared/lib/public-asset-url";
 import { RequestStatus } from "@/shared/ui/request-status";
 import { ClassroomTabsLoadingSkeleton } from "@/shared/ui/section-loading-skeleton";
-import { fetchClassroom, type ClassroomRow } from "../lib/classroom-api";
+import { type ClassroomRow, fetchClassroom } from "../lib/classroom-api";
 import {
   formatClassroomCreated,
   formatClassroomPlan,
@@ -159,7 +152,7 @@ export function ClassroomLayout({ classroomId, onTitleChange }: ClassroomLayoutP
             ? "sessions"
             : "overview",
   );
-  const [override, setOverride] = useState<ClassroomRow | null>(null);
+  const [override, _setOverride] = useState<ClassroomRow | null>(null);
   const query = useQuery({
     queryKey: ["classroom", classroomId],
     queryFn: () => fetchClassroom(classroomId),
@@ -318,10 +311,7 @@ export function ClassroomLayout({ classroomId, onTitleChange }: ClassroomLayoutP
               className="mt-0 p-5 outline-none"
               forceMount
               hidden={
-                tab !== "sessions" &&
-                tab !== "members" &&
-                tab !== "money" &&
-                tab !== "settings"
+                tab !== "sessions" && tab !== "members" && tab !== "money" && tab !== "settings"
               }
               value="sessions"
             >
@@ -348,4 +338,3 @@ export function ClassroomLayout({ classroomId, onTitleChange }: ClassroomLayoutP
     </RequestStatus>
   );
 }
-

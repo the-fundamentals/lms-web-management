@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Ban, CircleAlert, Lock, MoreHorizontal, Pencil } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -11,7 +12,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,16 +24,16 @@ import {
 import { Label } from "@/components/ui/label";
 import { cn } from "@/shared/lib/cn";
 import { publicAssetUrl } from "@/shared/lib/public-asset-url";
-import { requestFailedMessage, RequestStatus } from "@/shared/ui/request-status";
+import { RequestStatus, requestFailedMessage } from "@/shared/ui/request-status";
 import {
+  type AttendanceRow,
   completeSession,
   listActiveMembersForAttendance,
+  type SessionRow,
   saveAttendanceStatuses,
   sessionAttendancesQueryOptions,
   sessionQueryOptions,
   updateSession,
-  type AttendanceRow,
-  type SessionRow,
 } from "../lib/session-api";
 import { formatSessionWhen } from "../lib/session-time";
 
@@ -48,8 +48,8 @@ type Mark = "ATTENDED" | "ABSENT" | "UNSET";
 
 function initials(name: string, email: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length >= 2) return `${parts[0]![0]}${parts[1]![0]}`.toUpperCase();
-  if (parts.length === 1 && parts[0]!.length > 0) return parts[0]!.slice(0, 2).toUpperCase();
+  if (parts.length >= 2) return `${parts[0]?.[0]}${parts[1]?.[0]}`.toUpperCase();
+  if (parts.length === 1 && parts[0]?.length > 0) return parts[0]?.slice(0, 2).toUpperCase();
   return email.slice(0, 2).toUpperCase();
 }
 
@@ -200,10 +200,7 @@ function SessionNotesPanel({
   );
 }
 
-function persistedMark(
-  existingByMember: Map<string, AttendanceRow>,
-  memberId: string,
-): Mark {
+function persistedMark(existingByMember: Map<string, AttendanceRow>, memberId: string): Mark {
   const existing = existingByMember.get(memberId);
   if (!existing || existing.status === "UNSET") return "UNSET";
   return existing.status;
@@ -239,7 +236,8 @@ export function SessionAttendance({
   }, [attendanceQuery.data]);
 
   function markFor(memberId: string): Mark {
-    if (draft[memberId]) return draft[memberId]!;
+    const drafted = draft[memberId];
+    if (drafted) return drafted;
     return persistedMark(existingByMember, memberId);
   }
 
@@ -289,8 +287,7 @@ export function SessionAttendance({
     }
   }
 
-  const pending =
-    sessionQuery.isPending || attendanceQuery.isPending || membersQuery.isPending;
+  const pending = sessionQuery.isPending || attendanceQuery.isPending || membersQuery.isPending;
   const error = sessionQuery.error || attendanceQuery.error || membersQuery.error;
 
   const sessionLabel =
@@ -314,10 +311,7 @@ export function SessionAttendance({
   }).length;
 
   return (
-    <div
-      className="flex min-h-0 flex-1 flex-row overflow-hidden"
-      data-testid="session-attendance"
-    >
+    <div className="flex min-h-0 flex-1 flex-row overflow-hidden" data-testid="session-attendance">
       <div className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden border-r border-border/80 bg-background">
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
           <RequestStatus
@@ -406,10 +400,7 @@ export function SessionAttendance({
               {members.length} {members.length === 1 ? "student" : "students"}
             </p>
           </div>
-          <p
-            className="type-secondary text-muted-foreground"
-            data-testid="attendance-summary"
-          >
+          <p className="type-secondary text-muted-foreground" data-testid="attendance-summary">
             {members.length === 0 ? (
               "No students yet"
             ) : (
@@ -432,10 +423,7 @@ export function SessionAttendance({
 
         <div className="relative min-h-0 flex-1">
           <div
-            className={cn(
-              "h-full overflow-y-auto overscroll-contain",
-              open && dirty && "pb-20",
-            )}
+            className={cn("h-full overflow-y-auto overscroll-contain", open && dirty && "pb-20")}
           >
             {members.length === 0 ? (
               <div className="px-4 py-8 text-center type-secondary text-muted-foreground">
@@ -480,9 +468,7 @@ export function SessionAttendance({
                             )}
                             data-testid={`attendance-present-${member.id}`}
                             disabled={saving}
-                            onClick={() =>
-                              setDraft((d) => ({ ...d, [member.id]: "ATTENDED" }))
-                            }
+                            onClick={() => setDraft((d) => ({ ...d, [member.id]: "ATTENDED" }))}
                             type="button"
                           >
                             Present
@@ -496,9 +482,7 @@ export function SessionAttendance({
                             )}
                             data-testid={`attendance-absent-${member.id}`}
                             disabled={saving}
-                            onClick={() =>
-                              setDraft((d) => ({ ...d, [member.id]: "ABSENT" }))
-                            }
+                            onClick={() => setDraft((d) => ({ ...d, [member.id]: "ABSENT" }))}
                             type="button"
                           >
                             Absent
@@ -514,11 +498,7 @@ export function SessionAttendance({
                           )}
                           data-testid={`attendance-mark-${member.id}`}
                         >
-                          {value === "ATTENDED"
-                            ? "Present"
-                            : value === "ABSENT"
-                              ? "Absent"
-                              : "—"}
+                          {value === "ATTENDED" ? "Present" : value === "ABSENT" ? "Absent" : "—"}
                         </span>
                       )}
                     </li>

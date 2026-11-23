@@ -118,10 +118,10 @@ describe("money pricing page", () => {
     await waitFor(() => expect(screen.getByTestId("student-price-menu-m1")).toBeTruthy());
     expect(screen.queryByTestId("student-price-amount-m1")).toBeNull();
     // Radix DropdownMenu opens on pointerdown in jsdom.
-    fireEvent.pointerDown(
-      screen.getByTestId("student-price-menu-m1"),
-      { button: 0, ctrlKey: false },
-    );
+    fireEvent.pointerDown(screen.getByTestId("student-price-menu-m1"), {
+      button: 0,
+      ctrlKey: false,
+    });
     await waitFor(() => expect(screen.getByTestId("student-price-customize-m1")).toBeTruthy());
     fireEvent.click(screen.getByTestId("student-price-customize-m1"));
     await waitFor(() => expect(screen.getByTestId("student-price-amount-m1")).toBeTruthy());
@@ -227,9 +227,7 @@ describe("money pricing page", () => {
     expect(screen.getByTestId("student-price-menu-m1")).toBeTruthy();
     expect(screen.getByTestId("student-price-kind-m2").textContent).toMatch(/No plan/i);
     expect(screen.getByTestId("student-price-menu-m2")).toBeTruthy();
-    expect(screen.getByTestId("student-price-kind-m3").textContent).toMatch(
-      /Matches default/i,
-    );
+    expect(screen.getByTestId("student-price-kind-m3").textContent).toMatch(/Matches default/i);
     expect(screen.getByTestId("student-price-menu-m3")).toBeTruthy();
     expect(screen.queryByTestId("student-price-amount-m3")).toBeNull();
   });

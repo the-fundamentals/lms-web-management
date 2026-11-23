@@ -1,6 +1,6 @@
-import { useEffect, useId, useRef, useState, type ChangeEvent } from "react";
 import { useForm } from "@tanstack/react-form";
 import { Camera, CircleAlert, ImagePlus, Loader2, Save, UserRound } from "lucide-react";
+import { type ChangeEvent, useEffect, useId, useRef, useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,8 +12,8 @@ import { ErrorScreen } from "../../../shared/ui/error-screen";
 import { LoadingScreen } from "../../../shared/ui/loading-screen";
 import { avatarKeyForSave, isPublicAvatarKey } from "../lib/avatar-key";
 import { httpStatus, saveProfileName, visibleFailure } from "../lib/profile";
-import { uploadPublicAvatar } from "../lib/upload-public-avatar";
 import { leaveFor, markSignedOutByServer } from "../lib/session";
+import { uploadPublicAvatar } from "../lib/upload-public-avatar";
 import { AuthShell } from "./auth-shell";
 import { SignInScreen } from "./sign-in-screen";
 import { SignOutButton, signOut } from "./sign-out";
@@ -83,7 +83,7 @@ export function NameForm({ avatarKey: initialAvatarKey, onSave }: NameFormProps)
 
   useEffect(() => {
     const askBeforeLeaving = (event: BeforeUnloadEvent) => {
-      if (form.state.isDirty || Boolean(previewUrl) || avatarKey !== initialAvatarKey) {
+      if (form.state.isDirty || previewUrl || avatarKey !== initialAvatarKey) {
         event.preventDefault();
       }
     };
@@ -237,7 +237,11 @@ export function NameForm({ avatarKey: initialAvatarKey, onSave }: NameFormProps)
             {(field) => (
               <div className="flex flex-col gap-2">
                 <Label className="flex items-center gap-1.5" htmlFor="first-name">
-                  <UserRound aria-hidden className="size-3.5 text-muted-foreground" strokeWidth={1.75} />
+                  <UserRound
+                    aria-hidden
+                    className="size-3.5 text-muted-foreground"
+                    strokeWidth={1.75}
+                  />
                   First name
                 </Label>
                 <Input
@@ -247,15 +251,15 @@ export function NameForm({ avatarKey: initialAvatarKey, onSave }: NameFormProps)
                   id="first-name"
                   name={field.name}
                   onBlur={field.handleBlur}
-                  onChange={(event) =>
-                    field.handleChange(preserveTeacherText(event.target.value))
-                  }
+                  onChange={(event) => field.handleChange(preserveTeacherText(event.target.value))}
                   value={field.state.value}
                 />
                 {field.state.meta.errorMap.onSubmit ? (
                   <Alert role="alert">
                     <CircleAlert aria-hidden />
-                    <AlertDescription>{String(field.state.meta.errorMap.onSubmit)}</AlertDescription>
+                    <AlertDescription>
+                      {String(field.state.meta.errorMap.onSubmit)}
+                    </AlertDescription>
                   </Alert>
                 ) : null}
               </div>
@@ -266,18 +270,19 @@ export function NameForm({ avatarKey: initialAvatarKey, onSave }: NameFormProps)
             validators={{
               onSubmit: ({ value }) =>
                 value.trim().length === 0
-                  ? fieldError(
-                      { "first name": "", "last name": value },
-                      "last name",
-                      "is required",
-                    ).message
+                  ? fieldError({ "first name": "", "last name": value }, "last name", "is required")
+                      .message
                   : undefined,
             }}
           >
             {(field) => (
               <div className="flex flex-col gap-2">
                 <Label className="flex items-center gap-1.5" htmlFor="last-name">
-                  <UserRound aria-hidden className="size-3.5 text-muted-foreground" strokeWidth={1.75} />
+                  <UserRound
+                    aria-hidden
+                    className="size-3.5 text-muted-foreground"
+                    strokeWidth={1.75}
+                  />
                   Last name
                 </Label>
                 <Input
@@ -287,15 +292,15 @@ export function NameForm({ avatarKey: initialAvatarKey, onSave }: NameFormProps)
                   id="last-name"
                   name={field.name}
                   onBlur={field.handleBlur}
-                  onChange={(event) =>
-                    field.handleChange(preserveTeacherText(event.target.value))
-                  }
+                  onChange={(event) => field.handleChange(preserveTeacherText(event.target.value))}
                   value={field.state.value}
                 />
                 {field.state.meta.errorMap.onSubmit ? (
                   <Alert role="alert">
                     <CircleAlert aria-hidden />
-                    <AlertDescription>{String(field.state.meta.errorMap.onSubmit)}</AlertDescription>
+                    <AlertDescription>
+                      {String(field.state.meta.errorMap.onSubmit)}
+                    </AlertDescription>
                   </Alert>
                 ) : null}
               </div>

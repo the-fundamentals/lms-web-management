@@ -14,10 +14,7 @@ type LoadingScreenProps = {
  * so auth → Cognito and in-app fetches feel like the same product, not a
  * blank “Loading” page.
  */
-export function LoadingScreen({
-  label = "Loading",
-  hint = "Just a moment",
-}: LoadingScreenProps) {
+export function LoadingScreen({ label = "Loading", hint = "Just a moment" }: LoadingScreenProps) {
   return (
     <div
       className="relative min-h-svh overflow-hidden bg-background text-foreground"

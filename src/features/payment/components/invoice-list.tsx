@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Check, LayoutList, MoreHorizontal, Table2, X } from "lucide-react";
+import { useMemo, useState } from "react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -20,20 +20,17 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { cn } from "@/shared/lib/cn";
 import { classroomMembersQueryOptions } from "@/shared/api/classroom-members";
-import { requestFailedMessage, RequestStatus } from "@/shared/ui/request-status";
+import { cn } from "@/shared/lib/cn";
+import { RequestStatus, requestFailedMessage } from "@/shared/ui/request-status";
 import { SectionLoadingSkeleton } from "@/shared/ui/section-loading-skeleton";
-import {
-  groupInvoicesByMonth,
-  invoiceRowMeta,
-} from "../lib/invoice-months";
+import { groupInvoicesByMonth, invoiceRowMeta } from "../lib/invoice-months";
 import {
   approveInvoice,
   cancelInvoice,
+  type InvoiceRow,
   invoicesQueryKey,
   listInvoices,
-  type InvoiceRow,
 } from "../lib/payment-api";
 import { formatVnd } from "../lib/vnd";
 import { InvoiceDetailSheet } from "./invoice-detail-sheet";
@@ -60,10 +57,7 @@ function statusBadgeClass(status: InvoiceRow["status"]): string {
   return "border-transparent bg-amber-500/20 text-amber-950 dark:bg-amber-400/20 dark:text-amber-100";
 }
 
-function memberLabel(
-  memberId: string,
-  memberNameById: Map<string, string>,
-): string {
+function memberLabel(memberId: string, memberNameById: Map<string, string>): string {
   return memberNameById.get(memberId) ?? `${memberId.slice(0, 8)}…`;
 }
 
@@ -76,9 +70,7 @@ function InvoiceTypeBadge({ invoice }: { invoice: InvoiceRow }) {
         data-testid={`invoice-type-${invoice.id}`}
         variant="outline"
       >
-        <span className="text-[0.65rem] font-semibold tracking-wide uppercase">
-          Generated
-        </span>
+        <span className="text-[0.65rem] font-semibold tracking-wide uppercase">Generated</span>
         {meta ? (
           <span
             className="truncate text-[0.65rem] tabular-nums text-muted-foreground"
@@ -173,9 +165,7 @@ function InvoiceListRow({
           onClick={onOpen}
           type="button"
         >
-          <span className="block truncate type-body font-medium text-foreground">
-            {memberName}
-          </span>
+          <span className="block truncate type-body font-medium text-foreground">{memberName}</span>
           <span className="mt-1.5 flex min-w-0 flex-wrap items-center gap-2">
             <Badge
               className={cn(
@@ -272,8 +262,7 @@ function InvoiceListRow({
           <AlertDialogHeader>
             <AlertDialogTitle>Cancel invoice?</AlertDialogTitle>
             <AlertDialogDescription>
-              Cancel {invoice.type.toLowerCase()} invoice for {memberName}? This cannot be
-              undone.
+              Cancel {invoice.type.toLowerCase()} invoice for {memberName}? This cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -357,15 +346,9 @@ function InvoiceTable({
             <th className="px-3 py-2.5 type-secondary font-medium text-muted-foreground">
               Student
             </th>
-            <th className="px-3 py-2.5 type-secondary font-medium text-muted-foreground">
-              Amount
-            </th>
-            <th className="px-3 py-2.5 type-secondary font-medium text-muted-foreground">
-              Status
-            </th>
-            <th className="px-3 py-2.5 type-secondary font-medium text-muted-foreground">
-              Type
-            </th>
+            <th className="px-3 py-2.5 type-secondary font-medium text-muted-foreground">Amount</th>
+            <th className="px-3 py-2.5 type-secondary font-medium text-muted-foreground">Status</th>
+            <th className="px-3 py-2.5 type-secondary font-medium text-muted-foreground">Type</th>
             <th className="px-3 py-2.5 type-secondary font-medium text-muted-foreground">
               Billing
             </th>
@@ -459,8 +442,7 @@ export function InvoiceList({ classroomId }: InvoiceListProps) {
         <header className="flex min-w-0 flex-col gap-1">
           <h2 className="type-section text-foreground">Invoices</h2>
           <p className="type-secondary text-muted-foreground max-w-2xl">
-            Draft, approve, and mark paid. Edit rates via the gear on the summary
-            above.
+            Draft, approve, and mark paid. Edit rates via the gear on the summary above.
           </p>
         </header>
         <div className="flex flex-wrap items-center gap-2">
@@ -496,10 +478,7 @@ export function InvoiceList({ classroomId }: InvoiceListProps) {
             </Button>
           </div>
           <Button asChild data-testid="new-invoice">
-            <Link
-              params={{ classroomId }}
-              to="/classrooms/$classroomId/money/invoices/new"
-            >
+            <Link params={{ classroomId }} to="/classrooms/$classroomId/money/invoices/new">
               New invoice
             </Link>
           </Button>
@@ -525,10 +504,7 @@ export function InvoiceList({ classroomId }: InvoiceListProps) {
                 Create an adhoc draft, or wait for the server monthly job.
               </p>
               <Button asChild data-testid="new-invoice-empty">
-                <Link
-                  params={{ classroomId }}
-                  to="/classrooms/$classroomId/money/invoices/new"
-                >
+                <Link params={{ classroomId }} to="/classrooms/$classroomId/money/invoices/new">
                   New invoice
                 </Link>
               </Button>
@@ -544,11 +520,7 @@ export function InvoiceList({ classroomId }: InvoiceListProps) {
               onOpen={onOpen}
             />
           ) : (
-            <InvoiceTable
-              invoices={invoices}
-              memberNameById={memberNameById}
-              onOpen={onOpen}
-            />
+            <InvoiceTable invoices={invoices} memberNameById={memberNameById} onOpen={onOpen} />
           )}
         </div>
       </RequestStatus>

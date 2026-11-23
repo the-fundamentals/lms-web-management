@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { deleteClassroomScheduleRecurrence, updateClassroomSession } from "@/generated/sdk.gen";
 import {
   attendanceStatusBody,
   createRecurrenceBody,
@@ -10,10 +11,6 @@ import {
   updateSession,
   updateSessionBody,
 } from "./session-api";
-import {
-  deleteClassroomScheduleRecurrence,
-  updateClassroomSession,
-} from "@/generated/sdk.gen";
 
 vi.mock("@/generated/sdk.gen", () => ({
   cancelClassroomSession: vi.fn(),

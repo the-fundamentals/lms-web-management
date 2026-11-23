@@ -56,8 +56,9 @@ describe("calendar month ranges", () => {
 
   it("clampCivilRangeToHorizon caps the end date", () => {
     const now = new Date("2026-11-13T05:00:00.000Z");
-    expect(
-      clampCivilRangeToHorizon({ from: "2026-11-01", to: "2027-06-01" }, now),
-    ).toEqual({ from: "2026-11-01", to: "2027-02-28" });
+    expect(clampCivilRangeToHorizon({ from: "2026-11-01", to: "2027-06-01" }, now)).toEqual({
+      from: "2026-11-01",
+      to: "2027-02-28",
+    });
   });
 });

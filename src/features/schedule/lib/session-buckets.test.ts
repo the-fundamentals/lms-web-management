@@ -66,9 +66,7 @@ describe("session buckets", () => {
     expect(buckets.active.map((s) => s.id)).toEqual(["active"]);
     expect(buckets.upcoming).toHaveLength(8);
     expect(buckets.past).toHaveLength(1);
-    expect(
-      buckets.active.length + buckets.upcoming.length + buckets.past.length,
-    ).toBe(10);
+    expect(buckets.active.length + buckets.upcoming.length + buckets.past.length).toBe(10);
   });
 
   it("upcoming only includes the current GMT+7 month", () => {

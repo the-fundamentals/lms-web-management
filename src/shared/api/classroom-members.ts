@@ -15,9 +15,7 @@ export type ClassroomMemberRow = {
   avatar?: string;
 };
 
-export function mapClassroomMemberRow(
-  member: ClassroomMemberResponse,
-): ClassroomMemberRow {
+export function mapClassroomMemberRow(member: ClassroomMemberResponse): ClassroomMemberRow {
   return {
     id: member.id,
     classroomId: member.classroomId,
@@ -30,9 +28,7 @@ export function mapClassroomMemberRow(
   };
 }
 
-export async function listClassroomMembers(
-  classroomId: string,
-): Promise<ClassroomMemberRow[]> {
+export async function listClassroomMembers(classroomId: string): Promise<ClassroomMemberRow[]> {
   const result = await getAllClassroomMembers({
     path: { classroomId },
     throwOnError: true,

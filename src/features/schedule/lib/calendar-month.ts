@@ -14,7 +14,19 @@ function pad(n: number): string {
 export function gmt7YearMonth(now: Date = new Date()): { year: number; month: number } {
   const date = civilDateInGmt7(now);
   const [y, m] = date.split("-").map(Number);
-  return { year: y!, month: m! };
+  if (y === undefined || m === undefined) {
+    throw new Error("Expected civil YYYY-MM-DD");
+  }
+  return { year: y, month: m };
+}
+
+/** Lexicographic civil YYYY-MM-DD order — do not use Math.min/max (NaN). */
+export function civilMin(a: string, b: string): string {
+  return a <= b ? a : b;
+}
+
+export function civilMax(a: string, b: string): string {
+  return a >= b ? a : b;
 }
 
 export function shiftYearMonth(
@@ -55,9 +67,11 @@ export function buildMonthGrid(
     cells.push({ date, inMonth: true, sessions: byDate.get(date) ?? [] });
   }
   while (cells.length % 7 !== 0) {
-    const last = cells[cells.length - 1]!;
+    const last = cells[cells.length - 1];
+    if (!last) break;
     const [y, m, d] = last.date.split("-").map(Number);
-    const next = new Date(Date.UTC(y!, m! - 1, d! + 1));
+    if (y === undefined || m === undefined || d === undefined) break;
+    const next = new Date(Date.UTC(y, m - 1, d + 1));
     const date = `${next.getUTCFullYear()}-${pad(next.getUTCMonth() + 1)}-${pad(next.getUTCDate())}`;
     cells.push({ date, inMonth: false, sessions: byDate.get(date) ?? [] });
   }
@@ -73,10 +87,7 @@ export function monthLabel(year: number, month: number): string {
 }
 
 /** Inclusive civil YYYY-MM-DD bounds for a calendar month (UTC date math). */
-export function civilMonthRange(
-  year: number,
-  month: number,
-): { from: string; to: string } {
+export function civilMonthRange(year: number, month: number): { from: string; to: string } {
   const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
   return {
     from: `${year}-${pad(month)}-01`,
@@ -163,7 +174,7 @@ export function clampCivilRangeToHorizon(
   now: Date = new Date(),
 ): { from: string; to: string } {
   const max = maxFutureCivilDate(now);
-  const to = range.to > max ? max : range.to;
-  const from = range.from > to ? to : range.from;
+  const to = civilMin(range.to, max);
+  const from = civilMin(range.from, to);
   return { from, to };
 }

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { ErrorScreen } from "../../../shared/ui/error-screen";
 import { LoadingScreen } from "../../../shared/ui/loading-screen";
+import { type ProfileRead, readSignedInProfile, visibleFailure } from "../lib/profile";
 import { leaveFor, markSignedOutByServer } from "../lib/session";
-import { readSignedInProfile, visibleFailure, type ProfileRead } from "../lib/profile";
 import { OnboardingScreen } from "./name-form";
 import { SignInScreen } from "./sign-in-screen";
 

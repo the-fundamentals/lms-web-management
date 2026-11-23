@@ -10,8 +10,7 @@ describe("parseInvoiceLineDescription", () => {
   });
 
   it("extracts and formats ISO timestamps in GMT+7", () => {
-    const raw =
-      "Attended dates: 2026-11-14T23:06:53.465975, 2026-11-15T01:14:55.107748";
+    const raw = "Attended dates: 2026-11-14T23:06:53.465975, 2026-11-15T01:14:55.107748";
     const view = parseInvoiceLineDescription(raw);
     expect(view.kind).toBe("attended");
     if (view.kind !== "attended") return;

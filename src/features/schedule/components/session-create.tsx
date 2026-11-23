@@ -1,6 +1,6 @@
-import { useEffect, useState, type FormEvent } from "react";
 import { Link, useBlocker, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, CircleAlert } from "lucide-react";
+import { type FormEvent, useEffect, useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -173,9 +173,7 @@ export function SessionCreate({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 flex-col gap-1">
           <p className="type-section text-foreground">New session</p>
-          <p className="type-secondary text-muted-foreground">
-            Date and clock times are GMT+7.
-          </p>
+          <p className="type-secondary text-muted-foreground">Date and clock times are GMT+7.</p>
         </div>
         <Button asChild size="sm" variant="outline">
           <Link

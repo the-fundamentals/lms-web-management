@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ChevronLeft, ChevronRight, Plus, RefreshCw } from "lucide-react";
+import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/shared/lib/cn";
 import { RequestStatus } from "@/shared/ui/request-status";
@@ -14,12 +14,12 @@ import {
   monthLabel,
   shiftYearMonth,
 } from "../lib/calendar-month";
+import { sessionsQueryOptions } from "../lib/session-api";
 import {
   DEFAULT_SESSION_STATUS_FILTER,
   filterSessionsByStatus,
   type SessionStatusFilter,
 } from "../lib/session-buckets";
-import { sessionsQueryOptions } from "../lib/session-api";
 import { clockHm, nowCivilInGmt7 } from "../lib/session-time";
 import { SessionDaySheet } from "./session-day-sheet";
 import { SessionPeekPopover } from "./session-peek-popover";
@@ -29,10 +29,7 @@ type SessionCalendarProps = {
   /** When true, omit page chrome — used as the Sessions Calendar view. */
   embedded?: boolean;
   /** Opens compose with this civil date (and optional clock range) prefilled. */
-  onAddDay?: (
-    date: string,
-    times?: { startTime: string; endTime: string },
-  ) => void;
+  onAddDay?: (date: string, times?: { startTime: string; endTime: string }) => void;
   /** Status visibility — defaults to all on. */
   statusFilter?: SessionStatusFilter;
 };
@@ -211,11 +208,7 @@ export function SessionCalendar({
   );
 
   const queryStatus =
-    query.isPending && !query.isPlaceholderData
-      ? "pending"
-      : query.isError
-        ? "error"
-        : "success";
+    query.isPending && !query.isPlaceholderData ? "pending" : query.isError ? "error" : "success";
 
   const daySheet = (
     <SessionDaySheet

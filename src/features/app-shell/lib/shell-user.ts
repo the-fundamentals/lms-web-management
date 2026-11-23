@@ -10,8 +10,6 @@ export function shellUserFromAccountProfile(profile: AccountProfileResponse): Ap
   return {
     email: profile.email,
     name,
-    ...(publicAssetUrl(profile.avatarKey)
-      ? { avatarUrl: publicAssetUrl(profile.avatarKey) }
-      : {}),
+    ...(publicAssetUrl(profile.avatarKey) ? { avatarUrl: publicAssetUrl(profile.avatarKey) } : {}),
   };
 }

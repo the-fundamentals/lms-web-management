@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState, type ComponentProps } from "react";
 import { X } from "lucide-react";
+import { type ComponentProps, useEffect, useMemo, useState } from "react";
 import type { DayButton } from "react-day-picker";
 import {
   AlertDialog,
@@ -36,11 +36,7 @@ function dayShort(byDay: string): string {
   return byDay.charAt(0) + byDay.slice(1, 3).toLowerCase();
 }
 
-function TruncateDayButton({
-  className,
-  modifiers,
-  ...props
-}: ComponentProps<typeof DayButton>) {
+function TruncateDayButton({ className, modifiers, ...props }: ComponentProps<typeof DayButton>) {
   const cancelled = Boolean(modifiers.cancelled);
   return (
     <CalendarDayButton

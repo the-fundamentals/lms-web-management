@@ -27,7 +27,11 @@ function addCivilDays(civilDate: string, days: number): string {
 }
 
 /** End civil date — next day when end clock is ≤ start (midnight cross). */
-export function sessionEndCivilDate(sessionDate: string, startTime: string, endTime: string): string {
+export function sessionEndCivilDate(
+  sessionDate: string,
+  startTime: string,
+  endTime: string,
+): string {
   const start = clockHm(startTime);
   const end = clockHm(endTime);
   return end <= start ? addCivilDays(sessionDate, 1) : sessionDate;
@@ -38,10 +42,7 @@ export function sessionStartInstant(sessionDate: string, startTime: string): str
 }
 
 export function sessionEndInstant(sessionDate: string, startTime: string, endTime: string): string {
-  return instantFromGmt7(
-    sessionEndCivilDate(sessionDate, startTime, endTime),
-    clockHm(endTime),
-  );
+  return instantFromGmt7(sessionEndCivilDate(sessionDate, startTime, endTime), clockHm(endTime));
 }
 
 export function nowCivilInGmt7(now: Date = new Date()): {
@@ -56,11 +57,7 @@ export function nowCivilInGmt7(now: Date = new Date()): {
 }
 
 /** Label like `2026-07-19 09:00 – 10:00 GMT+7` or end with next date when needed. */
-export function formatSessionWhen(
-  sessionDate: string,
-  startTime: string,
-  endTime: string,
-): string {
+export function formatSessionWhen(sessionDate: string, startTime: string, endTime: string): string {
   const start = clockHm(startTime);
   const end = clockHm(endTime);
   const endDate = sessionEndCivilDate(sessionDate, startTime, endTime);
@@ -97,8 +94,8 @@ export function sessionDateParts(sessionDate: string): {
   const m = Number(match[2]);
   const d = Number(match[3]);
   const utc = new Date(Date.UTC(y, m - 1, d));
-  const weekday = WEEKDAY_SHORT[utc.getUTCDay()]!;
-  const month = MONTH_SHORT[m - 1]!;
+  const weekday = WEEKDAY_SHORT[utc.getUTCDay()] ?? "";
+  const month = MONTH_SHORT[m - 1] ?? "";
   const day = String(d);
   return {
     day,

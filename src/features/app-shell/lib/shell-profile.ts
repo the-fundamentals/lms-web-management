@@ -1,8 +1,8 @@
 import "@/shared/api/client";
 import { getMyAccountProfile } from "@/generated/sdk.gen";
 import type { AccountProfileResponse } from "@/generated/types.gen";
-import { shellUserFromAccountProfile } from "./shell-user";
 import type { AppShellUser } from "../components/nav-user";
+import { shellUserFromAccountProfile } from "./shell-user";
 
 export const shellProfileQueryKey = ["account-profile", "me"] as const;
 

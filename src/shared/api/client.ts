@@ -83,7 +83,9 @@ function withDeadline(request: Request): Request {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(new RequestTimeoutError()), REQUEST_TIMEOUT_MS);
   deadlineTimers.set(controller.signal, timer);
-  controller.signal.addEventListener("abort", () => clearDeadline(controller.signal), { once: true });
+  controller.signal.addEventListener("abort", () => clearDeadline(controller.signal), {
+    once: true,
+  });
   if (request.signal?.aborted) controller.abort();
   else request.signal?.addEventListener("abort", () => controller.abort(), { once: true });
 
@@ -120,7 +122,9 @@ function bindConfig(): void {
 }
 
 function wrapMethod(name: ClientMethod): void {
-  const original = generatedClient[name].bind(generatedClient) as (typeof generatedClient)[ClientMethod];
+  const original = generatedClient[name].bind(
+    generatedClient,
+  ) as (typeof generatedClient)[ClientMethod];
   // Read VITE_API_BASE_URL on each call. Module init would freeze the value before a test sets it.
   generatedClient[name] = ((options: never) => {
     bindConfig();

@@ -1,10 +1,7 @@
 import { LogOut } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import {
-  SidebarMenu,
-  SidebarMenuItem,
-} from "@/components/ui/sidebar";
+import { SidebarMenu, SidebarMenuItem } from "@/components/ui/sidebar";
 
 export type AppShellUser = {
   avatarUrl?: string;
@@ -21,7 +18,7 @@ function initials(name: string, email: string): string {
   const source = name.trim() || email.trim();
   if (!source) return "?";
   const parts = source.split(/\s+/).filter(Boolean);
-  if (parts.length >= 2) return `${parts[0]![0]}${parts[1]![0]}`.toUpperCase();
+  if (parts.length >= 2) return `${parts[0]?.[0]}${parts[1]?.[0]}`.toUpperCase();
   return source.slice(0, 2).toUpperCase();
 }
 

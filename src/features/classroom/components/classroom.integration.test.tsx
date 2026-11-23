@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getAccessToken, setAccessToken } from "@/shared/api/token";
 import { ClassroomCreate } from "./classroom-create";
-import { ClassroomLayout } from "./classroom-layout";
 import { ClassroomList } from "./classroom-list";
 import { ClassroomSettings } from "./classroom-settings";
 
@@ -38,21 +37,33 @@ const sdk = vi.hoisted(() => {
     reset() {
       classrooms.length = 0;
     },
-    createClassroom: vi.fn(async (options: { body: { name: string; bannerKey?: string; basePaymentPlan?: { type?: string; amount?: number } } }) => {
-      expect(options.body.name).toBeTruthy();
-      const created = row(`id-${classrooms.length + 1}`, options.body.name);
-      classrooms.push(created);
-      return { data: created };
-    }),
-    getAllClassrooms: vi.fn(async (options?: { body?: { filters?: Array<{ field: string; operator: string; value: string }> } }) => {
-      const like = options?.body?.filters?.find(
-        (item) => item.field === "name" && item.operator === "like",
-      )?.value;
-      const data = like
-        ? classrooms.filter((item) => item.name.toLowerCase().includes(like.toLowerCase()))
-        : [...classrooms];
-      return { data };
-    }),
+    createClassroom: vi.fn(
+      async (options: {
+        body: {
+          name: string;
+          bannerKey?: string;
+          basePaymentPlan?: { type?: string; amount?: number };
+        };
+      }) => {
+        expect(options.body.name).toBeTruthy();
+        const created = row(`id-${classrooms.length + 1}`, options.body.name);
+        classrooms.push(created);
+        return { data: created };
+      },
+    ),
+    getAllClassrooms: vi.fn(
+      async (options?: {
+        body?: { filters?: Array<{ field: string; operator: string; value: string }> };
+      }) => {
+        const like = options?.body?.filters?.find(
+          (item) => item.field === "name" && item.operator === "like",
+        )?.value;
+        const data = like
+          ? classrooms.filter((item) => item.name.toLowerCase().includes(like.toLowerCase()))
+          : [...classrooms];
+        return { data };
+      },
+    ),
 
     getClassroomById: vi.fn(async (options: { path: { id: string } }) => {
       const found = classrooms.find((item) => item.id === options.path.id);
@@ -81,9 +92,7 @@ vi.mock("@tanstack/react-router", () => ({
     to: string;
   }) => {
     const href =
-      to === "/classrooms/$classroomId"
-        ? `/classrooms/${params?.classroomId ?? ""}`
-        : to;
+      to === "/classrooms/$classroomId" ? `/classrooms/${params?.classroomId ?? ""}` : to;
     return (
       <a href={href} {...rest}>
         {children}

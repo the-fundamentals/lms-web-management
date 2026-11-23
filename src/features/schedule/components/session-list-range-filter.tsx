@@ -1,21 +1,20 @@
-import { useMemo, useState } from "react";
 import { CalendarIcon } from "lucide-react";
+import { useMemo, useState } from "react";
 import type { DateRange } from "react-day-picker";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/shared/lib/cn";
 import {
+  civilMax,
+  civilMin,
   civilToLocalDate,
   clampCivilRangeToHorizon,
   localDateToCivil,
   maxFutureCivilDate,
 } from "../lib/calendar-month";
 import type { SessionDateRange } from "../lib/session-api";
-import {
-  rangeForPreset,
-  type ListRangePreset,
-} from "../lib/session-list-range";
+import { type ListRangePreset, rangeForPreset } from "../lib/session-list-range";
 import { nowCivilInGmt7, sessionDateParts } from "../lib/session-time";
 
 export type { ListRangePreset };
@@ -64,8 +63,8 @@ export function SessionListRangeFilter({
     const from = localDateToCivil(next.from);
     const to = localDateToCivil(next.to ?? next.from);
     const clamped = clampCivilRangeToHorizon({
-      from: from <= to ? from : to,
-      to: from <= to ? to : from,
+      from: civilMin(from, to),
+      to: civilMax(from, to),
     });
     onPresetChange("custom", clamped);
     if (next.from && next.to) setCustomOpen(false);
@@ -108,7 +107,11 @@ export function SessionListRangeFilter({
             {preset === "custom" ? formatRangeLabel(range) : "Custom"}
           </Button>
         </PopoverTrigger>
-        <PopoverContent align="start" className="w-auto p-0" data-testid="list-range-custom-popover">
+        <PopoverContent
+          align="start"
+          className="w-auto p-0"
+          data-testid="list-range-custom-popover"
+        >
           <Calendar
             disabled={{ after: maxDate }}
             mode="range"

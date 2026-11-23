@@ -12,10 +12,10 @@ import type {
   CreateClassroomMembersCommand,
 } from "@/generated/types.gen";
 import {
+  type ClassroomMemberRow,
   classroomMembersQueryKey,
   listClassroomMembers,
   mapClassroomMemberRow,
-  type ClassroomMemberRow,
 } from "@/shared/api/classroom-members";
 import { queryClient } from "@/shared/api/query-client";
 
@@ -47,9 +47,7 @@ export type AttendanceRow = {
 
 export const mapMemberRow = mapClassroomMemberRow;
 
-export function mapMemberRows(
-  members: Parameters<typeof mapClassroomMemberRow>[0][],
-): MemberRow[] {
+export function mapMemberRows(members: Parameters<typeof mapClassroomMemberRow>[0][]): MemberRow[] {
   return members.map(mapClassroomMemberRow);
 }
 
@@ -68,9 +66,7 @@ export function mapAccountRow(account: AccountProfileResponse): AccountRow {
   };
 }
 
-export function mapAttendanceRow(
-  row: ClassroomSessionAttendanceResponse,
-): AttendanceRow {
+export function mapAttendanceRow(row: ClassroomSessionAttendanceResponse): AttendanceRow {
   return {
     id: row.id,
     sessionId: row.sessionId,
@@ -97,9 +93,7 @@ export function accountIdsForAdd(
   activeAccountIds: Iterable<string>,
 ): string[] {
   const active = new Set(activeAccountIds);
-  return selectedAccountIds
-    .filter((id) => !active.has(id))
-    .slice(0, MAX_ADD_MEMBERS);
+  return selectedAccountIds.filter((id) => !active.has(id)).slice(0, MAX_ADD_MEMBERS);
 }
 
 export function accountSearchFilter(query: string): AccountFilter {
@@ -127,10 +121,7 @@ export async function listMembers(classroomId: string): Promise<MemberRow[]> {
   return listClassroomMembers(classroomId);
 }
 
-export async function addMembers(
-  classroomId: string,
-  accountIds: string[],
-): Promise<MemberRow[]> {
+export async function addMembers(classroomId: string, accountIds: string[]): Promise<MemberRow[]> {
   const result = await createClassroomMembers({
     path: { classroomId },
     body: createMembersBody(accountIds),
@@ -142,10 +133,7 @@ export async function addMembers(
   return mapMemberRows(result.data ?? []);
 }
 
-export async function removeMember(
-  classroomId: string,
-  memberId: string,
-): Promise<void> {
+export async function removeMember(classroomId: string, memberId: string): Promise<void> {
   await removeClassroomMember({
     path: { classroomId, memberId },
     throwOnError: true,
@@ -178,19 +166,9 @@ export async function listMemberAttendances(
 
 export { classroomMembersQueryOptions as membersQueryOptions } from "@/shared/api/classroom-members";
 
-export function memberAttendancesQueryOptions(
-  classroomId: string,
-  memberId: string,
-  page: number,
-) {
+export function memberAttendancesQueryOptions(classroomId: string, memberId: string, page: number) {
   return {
-    queryKey: [
-      ...membersQueryKey,
-      classroomId,
-      memberId,
-      "attendances",
-      page,
-    ] as const,
+    queryKey: [...membersQueryKey, classroomId, memberId, "attendances", page] as const,
     queryFn: () => listMemberAttendances(classroomId, memberId, page),
   };
 }

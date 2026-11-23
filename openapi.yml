@@ -1550,7 +1550,7 @@ components:
           maximum: 50
         sortBy:
           type: string
-          pattern: '^(name|createdDate|lastModifiedDate)$'
+          pattern: "^(name|createdDate|lastModifiedDate)$"
         sortDirection:
           type: string
           enum: [ASC, DESC]
@@ -1563,10 +1563,10 @@ components:
             properties:
               field:
                 type: string
-                pattern: '^(name)$'
+                pattern: "^(name)$"
               operator:
                 type: string
-                pattern: '^(eq|like|gt|lt|gte|lte)$'
+                pattern: "^(eq|like|gt|lt|gte|lte)$"
               value:
                 type: string
     ClassroomResponse:
@@ -2102,7 +2102,7 @@ components:
           maximum: 50
         sortBy:
           type: string
-          pattern: '^(sessionDate|startTime|endTime|name|createdDate|status|type)$'
+          pattern: "^(sessionDate|startTime|endTime|name|createdDate|status|type)$"
         sortDirection:
           type: string
           enum: [ASC, DESC]
@@ -2115,10 +2115,10 @@ components:
             properties:
               field:
                 type: string
-                pattern: '^(sessionDate|startTime|endTime|name|status|type)$'
+                pattern: "^(sessionDate|startTime|endTime|name|status|type)$"
               operator:
                 type: string
-                pattern: '^(eq|like|gt|lt|gte|lte)$'
+                pattern: "^(eq|like|gt|lt|gte|lte)$"
               value:
                 type: string
     ClassroomSessionResponse:
@@ -2252,7 +2252,7 @@ components:
           maximum: 50
         sortBy:
           type: string
-          pattern: '^(attendanceDate|status|createdDate)$'
+          pattern: "^(attendanceDate|status|createdDate)$"
         sortDirection:
           type: string
           enum: [ASC, DESC]
@@ -2265,10 +2265,10 @@ components:
             properties:
               field:
                 type: string
-                pattern: '^(attendanceDate|status|sessionId)$'
+                pattern: "^(attendanceDate|status|sessionId)$"
               operator:
                 type: string
-                pattern: '^(eq|like|gt|lt|gte|lte)$'
+                pattern: "^(eq|like|gt|lt|gte|lte)$"
               value:
                 type: string
     GetAllClassroomSessionAttendancesResponse:
@@ -2336,7 +2336,7 @@ components:
           maximum: 50
         sortBy:
           type: string
-          pattern: '^(email|firstName|lastName|createdDate|lastModifiedDate)$'
+          pattern: "^(email|firstName|lastName|createdDate|lastModifiedDate)$"
         sortDirection:
           type: string
           enum: [ASC, DESC]
@@ -2349,10 +2349,10 @@ components:
             properties:
               field:
                 type: string
-                pattern: '^(email|firstName|lastName|cognitoSub)$'
+                pattern: "^(email|firstName|lastName|cognitoSub)$"
               operator:
                 type: string
-                pattern: '^(eq|like|gt|lt|gte|lte)$'
+                pattern: "^(eq|like|gt|lt|gte|lte)$"
               value:
                 type: string
     GetAllAccountsResponse:
@@ -2798,7 +2798,7 @@ components:
           maximum: 50
         sortBy:
           type: string
-          pattern: '^(createdDate|billingStart|billingEnd|totalAmount|status|type|memberId)$'
+          pattern: "^(createdDate|billingStart|billingEnd|totalAmount|status|type|memberId)$"
         sortDirection:
           type: string
           enum: [ASC, DESC]
@@ -2811,10 +2811,10 @@ components:
             properties:
               field:
                 type: string
-                pattern: '^(memberId|status|type|billingStart|billingEnd|createdDate|totalAmount)$'
+                pattern: "^(memberId|status|type|billingStart|billingEnd|createdDate|totalAmount)$"
               operator:
                 type: string
-                pattern: '^(eq|like|gt|lt|gte|lte)$'
+                pattern: "^(eq|like|gt|lt|gte|lte)$"
               value:
                 type: string
     ClassroomInvoiceLineResponse:

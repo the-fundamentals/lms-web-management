@@ -1,4 +1,3 @@
-import { useEffect, useId, useRef, useState, type ChangeEvent } from "react";
 import { useForm } from "@tanstack/react-form";
 import { useNavigate } from "@tanstack/react-router";
 import {
@@ -10,13 +9,14 @@ import {
   Plus,
   Wallet,
 } from "lucide-react";
+import { type ChangeEvent, useEffect, useId, useRef, useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { cn } from "@/shared/lib/cn";
 import { formatMoneyDigits } from "@/shared/lib/money";
 import { preserveTeacherText } from "@/shared/lib/text";
-import { cn } from "@/shared/lib/cn";
 import { ErrorScreen } from "@/shared/ui/error-screen";
 import { LoadingScreen } from "@/shared/ui/loading-screen";
 import { MoneyInput } from "@/shared/ui/money-input";
@@ -24,10 +24,7 @@ import { requestFailedMessage } from "@/shared/ui/request-status";
 import { isPublicBannerKey } from "../lib/banner-key";
 import { createClassroomNamed } from "../lib/classroom-api";
 import { validateClassroomName } from "../lib/classroom-name";
-import {
-  DEFAULT_PAYMENT_PLAN_TYPE,
-  validateBasePaymentPlan,
-} from "../lib/classroom-payment";
+import { DEFAULT_PAYMENT_PLAN_TYPE, validateBasePaymentPlan } from "../lib/classroom-payment";
 import { uploadPublicBanner } from "../lib/upload-public-banner";
 
 type SaveStatus = "form" | "pending" | "error";
@@ -63,9 +60,7 @@ export function ClassroomCreate() {
       const checkedName = validateClassroomName(value.name);
       if (!checkedName.ok) return;
       const trimmed = value.amount.trim();
-      let basePaymentPlan:
-        | { amount: number; type: typeof DEFAULT_PAYMENT_PLAN_TYPE }
-        | undefined;
+      let basePaymentPlan: { amount: number; type: typeof DEFAULT_PAYMENT_PLAN_TYPE } | undefined;
       if (trimmed.length > 0 && trimmed !== "0") {
         const checkedPlan = validateBasePaymentPlan(value.amount, DEFAULT_PAYMENT_PLAN_TYPE);
         if (!checkedPlan.ok) return;
@@ -97,8 +92,7 @@ export function ClassroomCreate() {
 
   useEffect(() => {
     const askBeforeLeaving = (event: BeforeUnloadEvent) => {
-      const dirty =
-        form.state.isDirty || Boolean(previewUrl) || Boolean(bannerKey);
+      const dirty = form.state.isDirty || Boolean(previewUrl) || Boolean(bannerKey);
       if (dirty && status !== "pending") event.preventDefault();
     };
     window.addEventListener("beforeunload", askBeforeLeaving);
@@ -127,7 +121,9 @@ export function ClassroomCreate() {
       setPreviewUrl(null);
       setBannerKey(undefined);
       setUploadProblem(
-        error instanceof Error && error.message ? error.message : "The image could not be uploaded.",
+        error instanceof Error && error.message
+          ? error.message
+          : "The image could not be uploaded.",
       );
     } finally {
       setUploading(false);
@@ -173,8 +169,7 @@ export function ClassroomCreate() {
         <h2 className="type-page text-foreground text-balance">Set up your next class</h2>
         <span aria-hidden className="h-0.5 w-12 rounded-full bg-primary/70" />
         <p className="type-body max-w-lg text-muted-foreground">
-          Give it a clear name. Banner and payment plan are optional — you can fill those in
-          later.
+          Give it a clear name. Banner and payment plan are optional — you can fill those in later.
         </p>
       </header>
 
@@ -222,9 +217,7 @@ export function ClassroomCreate() {
                   id="classroom-name"
                   name={field.name}
                   onBlur={field.handleBlur}
-                  onChange={(event) =>
-                    field.handleChange(preserveTeacherText(event.target.value))
-                  }
+                  onChange={(event) => field.handleChange(preserveTeacherText(event.target.value))}
                   placeholder="e.g. Algebra I — Tuesday cohort"
                   value={field.state.value}
                 />

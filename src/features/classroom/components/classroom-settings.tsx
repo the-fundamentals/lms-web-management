@@ -1,5 +1,5 @@
-import { useState } from "react";
 import { Pencil } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import type { ClassroomRow } from "../lib/classroom-api";
 import { ClassroomRename } from "./classroom-rename";
@@ -17,9 +17,7 @@ export function ClassroomSettings({ classroom, onRenamed }: ClassroomSettingsPro
     <div className="flex flex-col gap-5" data-testid="settings-general">
       <header className="flex flex-col gap-1">
         <p className="font-medium text-foreground">General</p>
-        <p className="type-secondary text-muted-foreground">
-          Name and basic classroom identity.
-        </p>
+        <p className="type-secondary text-muted-foreground">Name and basic classroom identity.</p>
       </header>
 
       <section className="flex flex-col gap-3" data-testid="settings-rename">

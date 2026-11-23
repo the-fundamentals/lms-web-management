@@ -1,8 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useAuth } from "react-oidc-context";
+import { AppShell } from "@/features/app-shell/components/app-shell";
 import { SignInRoute } from "@/features/auth/components/sign-in-route";
 import { signOut } from "@/features/auth/components/sign-out";
-import { AppShell } from "@/features/app-shell/components/app-shell";
 import { ClassroomList } from "@/features/classroom/components/classroom-list";
 import { LoadingScreen } from "@/shared/ui/loading-screen";
 

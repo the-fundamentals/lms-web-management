@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CircleAlert, Search, UserPlus } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,8 +19,8 @@ import {
   accountIdsForAdd,
   addMembers,
   MAX_ADD_MEMBERS,
-  searchAccounts,
   type MemberRow,
+  searchAccounts,
 } from "../lib/member-api";
 
 type MemberAddProps = {
@@ -146,7 +146,10 @@ export function MemberAdd({
             </Alert>
           ) : null}
 
-          <ul className="flex flex-1 flex-col gap-2 overflow-y-auto" data-testid="member-search-results">
+          <ul
+            className="flex flex-1 flex-col gap-2 overflow-y-auto"
+            data-testid="member-search-results"
+          >
             {debounced.trim().length === 0 ? (
               <li className="type-secondary text-muted-foreground">Type an email to search.</li>
             ) : accountsQuery.isPending ? (

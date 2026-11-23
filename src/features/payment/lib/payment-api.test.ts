@@ -56,9 +56,7 @@ describe("payment api helpers", () => {
   });
 
   it("adhoc create requires member + at least one line", () => {
-    expect(() =>
-      createAdhocInvoiceBody({ memberId: "m1", lines: [] }),
-    ).toThrow(/at least one/i);
+    expect(() => createAdhocInvoiceBody({ memberId: "m1", lines: [] })).toThrow(/at least one/i);
     expect(
       createAdhocInvoiceBody({
         memberId: "m1",

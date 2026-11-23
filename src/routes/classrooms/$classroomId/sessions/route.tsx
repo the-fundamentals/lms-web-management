@@ -1,4 +1,4 @@
-import { Outlet, createFileRoute, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
 import { SessionOverview } from "@/features/schedule/components/session-overview";
 
 export const Route = createFileRoute("/classrooms/$classroomId/sessions")({

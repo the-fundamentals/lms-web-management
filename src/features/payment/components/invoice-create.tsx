@@ -1,15 +1,15 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useBlocker, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Plus, Trash2 } from "lucide-react";
+import { type FormEvent, useEffect, useMemo, useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import type { ClassroomInvoiceLineKind } from "@/generated/types.gen";
 import { classroomMembersQueryOptions } from "@/shared/api/classroom-members";
 import { parseMoneyDigits } from "@/shared/lib/money";
 import { RequestStatus, requestFailedMessage } from "@/shared/ui/request-status";
-import type { ClassroomInvoiceLineKind } from "@/generated/types.gen";
 import { activeStudents, createAdhocInvoice } from "../lib/payment-api";
 
 type InvoiceCreateProps = {
@@ -17,6 +17,7 @@ type InvoiceCreateProps = {
 };
 
 type LineDraft = {
+  clientKey: string;
   kind: ClassroomInvoiceLineKind;
   description: string;
   unitPrice: string;
@@ -24,6 +25,7 @@ type LineDraft = {
 };
 
 const emptyLine = (): LineDraft => ({
+  clientKey: crypto.randomUUID(),
   kind: "OTHER",
   description: "",
   unitPrice: "",
@@ -36,10 +38,7 @@ const selectClassName =
 export function InvoiceCreate({ classroomId }: InvoiceCreateProps) {
   const navigate = useNavigate();
   const membersQuery = useQuery(classroomMembersQueryOptions(classroomId));
-  const students = useMemo(
-    () => activeStudents(membersQuery.data ?? []),
-    [membersQuery.data],
-  );
+  const students = useMemo(() => activeStudents(membersQuery.data ?? []), [membersQuery.data]);
 
   const [memberId, setMemberId] = useState("");
   const [note, setNote] = useState("");
@@ -62,7 +61,7 @@ export function InvoiceCreate({ classroomId }: InvoiceCreateProps) {
 
   useEffect(() => {
     if (!memberId && students.length > 0) {
-      setMemberId(students[0]!.id);
+      setMemberId(students[0]?.id);
     }
   }, [memberId, students]);
 
@@ -109,26 +108,19 @@ export function InvoiceCreate({ classroomId }: InvoiceCreateProps) {
       onRetry={() => {
         void membersQuery.refetch();
       }}
-      status={
-        membersQuery.isPending ? "pending" : membersQuery.isError ? "error" : "success"
-      }
+      status={membersQuery.isPending ? "pending" : membersQuery.isError ? "error" : "success"}
     >
       <form className="flex flex-col gap-8" data-testid="invoice-create" onSubmit={onSubmit}>
         <header className="flex flex-col gap-3">
           <Button asChild className="w-fit -ml-2" size="sm" variant="ghost">
-            <Link
-              params={{ classroomId }}
-              to="/classrooms/$classroomId/money/invoices"
-            >
+            <Link params={{ classroomId }} to="/classrooms/$classroomId/money/invoices">
               <ArrowLeft aria-hidden className="size-4" />
               Invoices
             </Link>
           </Button>
           <div className="flex flex-col gap-1">
             <h2 className="type-section text-foreground">New invoice</h2>
-            <p className="type-secondary text-muted-foreground">
-              Adhoc draft for one student
-            </p>
+            <p className="type-secondary text-muted-foreground">Adhoc draft for one student</p>
           </div>
         </header>
 
@@ -186,16 +178,14 @@ export function InvoiceCreate({ classroomId }: InvoiceCreateProps) {
               <li
                 className="flex flex-col gap-3 rounded-xl border border-border/80 bg-muted/15 p-3 sm:p-4"
                 data-testid={`invoice-line-${index}`}
-                key={index}
+                key={line.clientKey}
               >
                 <div className="flex items-center justify-between gap-2">
                   <p className="type-secondary text-muted-foreground">Line {index + 1}</p>
                   {lines.length > 1 ? (
                     <Button
                       aria-label={`Remove line ${index + 1}`}
-                      onClick={() =>
-                        setLines((prev) => prev.filter((_, i) => i !== index))
-                      }
+                      onClick={() => setLines((prev) => prev.filter((_, i) => i !== index))}
                       size="icon-sm"
                       type="button"
                       variant="ghost"
@@ -231,9 +221,7 @@ export function InvoiceCreate({ classroomId }: InvoiceCreateProps) {
                       onChange={(e) => {
                         const description = e.target.value;
                         setLines((prev) =>
-                          prev.map((row, i) =>
-                            i === index ? { ...row, description } : row,
-                          ),
+                          prev.map((row, i) => (i === index ? { ...row, description } : row)),
                         );
                       }}
                       placeholder="What is this for?"
@@ -249,9 +237,7 @@ export function InvoiceCreate({ classroomId }: InvoiceCreateProps) {
                       onChange={(e) => {
                         const unitPrice = parseMoneyDigits(e.target.value);
                         setLines((prev) =>
-                          prev.map((row, i) =>
-                            i === index ? { ...row, unitPrice } : row,
-                          ),
+                          prev.map((row, i) => (i === index ? { ...row, unitPrice } : row)),
                         );
                       }}
                       value={line.unitPrice}
@@ -266,9 +252,7 @@ export function InvoiceCreate({ classroomId }: InvoiceCreateProps) {
                       onChange={(e) => {
                         const quantity = parseMoneyDigits(e.target.value);
                         setLines((prev) =>
-                          prev.map((row, i) =>
-                            i === index ? { ...row, quantity } : row,
-                          ),
+                          prev.map((row, i) => (i === index ? { ...row, quantity } : row)),
                         );
                       }}
                       value={line.quantity}
@@ -288,10 +272,7 @@ export function InvoiceCreate({ classroomId }: InvoiceCreateProps) {
 
         <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border pt-4">
           <Button asChild type="button" variant="ghost">
-            <Link
-              params={{ classroomId }}
-              to="/classrooms/$classroomId/money/invoices"
-            >
+            <Link params={{ classroomId }} to="/classrooms/$classroomId/money/invoices">
               Cancel
             </Link>
           </Button>

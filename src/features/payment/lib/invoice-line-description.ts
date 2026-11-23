@@ -1,8 +1,7 @@
 import { civilDateInGmt7 } from "@/shared/lib/gmt7";
 
 /** ISO-8601 instants with optional fractional seconds and zone (or bare local form from API). */
-const ISO_INSTANT =
-  /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?/g;
+const ISO_INSTANT = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?/g;
 
 const MONTHS = [
   "Jan",
@@ -56,14 +55,15 @@ export function parseInvoiceLineDescription(description: string): InvoiceLineDes
     return { kind: "plain", text: description };
   }
 
-  const stamps = matches
-    .map(formatAttendedStamp)
-    .filter((s): s is string => Boolean(s));
+  const stamps = matches.map(formatAttendedStamp).filter((s): s is string => Boolean(s));
   if (stamps.length === 0) {
     return { kind: "plain", text: description };
   }
 
-  const label = text.replace(ISO_INSTANT, "").replace(/^[\s,:;-]+|[\s,:;-]+$/g, "").trim();
+  const label = text
+    .replace(ISO_INSTANT, "")
+    .replace(/^[\s,:;-]+|[\s,:;-]+$/g, "")
+    .trim();
   return {
     kind: "attended",
     label: label || "Attended",

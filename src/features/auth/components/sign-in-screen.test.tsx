@@ -11,7 +11,9 @@ describe("sign-in screen", () => {
     render(<SignInScreen onSignIn={vi.fn()} />);
 
     expect(screen.getByRole("button", { name: "Sign in" })).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Sign in" }).className.includes("type-page")).toBe(true);
+    expect(screen.getByRole("heading", { name: "Sign in" }).className.includes("type-page")).toBe(
+      true,
+    );
   });
 
   it("the screen has no sidebar", () => {

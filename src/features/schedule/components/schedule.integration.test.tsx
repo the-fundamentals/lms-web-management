@@ -192,4 +192,3 @@ describe("schedule integration", () => {
     expect(getAllClassroomSessionAttendances.mock.calls.length).toBeGreaterThanOrEqual(2);
   });
 });
-

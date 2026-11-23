@@ -18,7 +18,9 @@ vi.mock("@/shared/api/query-client", () => ({
   queryClient: { invalidateQueries: vi.fn(async () => undefined) },
 }));
 
-function classroom(partial: Partial<ClassroomResponse> & Pick<ClassroomResponse, "id" | "name">): ClassroomResponse {
+function classroom(
+  partial: Partial<ClassroomResponse> & Pick<ClassroomResponse, "id" | "name">,
+): ClassroomResponse {
   return {
     basePaymentPlanAmount: 0,
     basePaymentPlanType: "PER_SESSION",
@@ -86,4 +88,3 @@ describe("classroom api helpers", () => {
     ]);
   });
 });
-

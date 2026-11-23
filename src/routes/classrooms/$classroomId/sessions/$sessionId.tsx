@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { SessionAttendanceSheet } from "@/features/schedule/components/session-attendance-sheet";
 
 export const Route = createFileRoute("/classrooms/$classroomId/sessions/$sessionId")({
@@ -17,7 +17,7 @@ function ClassroomSessionAttendanceRoute() {
 
   useEffect(() => {
     setOpen(true);
-  }, [sessionId]);
+  }, []);
 
   useEffect(() => {
     if (open) return;

@@ -43,17 +43,8 @@ vi.mock("../lib/session-api", async () => {
   return {
     ...actual,
     // Forward range so list filters hit the same query path as production.
-    sessionsQueryOptions: (
-      classroomId: string,
-      range?: { from: string; to: string },
-    ) => ({
-      queryKey: [
-        "classroom-sessions",
-        classroomId,
-        "range",
-        range?.from ?? "",
-        range?.to ?? "",
-      ],
+    sessionsQueryOptions: (classroomId: string, range?: { from: string; to: string }) => ({
+      queryKey: ["classroom-sessions", classroomId, "range", range?.from ?? "", range?.to ?? ""],
       queryFn: () => listSessions(classroomId, range),
     }),
     recurrencesQueryOptions: (classroomId: string) => ({
@@ -86,9 +77,7 @@ describe("session overview", () => {
   it("defaults to calendar view", async () => {
     listSessions.mockResolvedValue([]);
     renderOverview();
-    expect(screen.getByTestId("sessions-view-calendar").getAttribute("aria-pressed")).toBe(
-      "true",
-    );
+    expect(screen.getByTestId("sessions-view-calendar").getAttribute("aria-pressed")).toBe("true");
     await waitFor(() => expect(screen.getByTestId("calendar-grid")).toBeTruthy());
   });
 
@@ -97,9 +86,7 @@ describe("session overview", () => {
     renderOverview();
     fireEvent.click(screen.getByTestId("sessions-view-list"));
     await waitFor(() =>
-      expect(screen.getByTestId("sessions-view-list").getAttribute("aria-pressed")).toBe(
-        "true",
-      ),
+      expect(screen.getByTestId("sessions-view-list").getAttribute("aria-pressed")).toBe("true"),
     );
     cleanup();
     renderOverview();
@@ -191,9 +178,7 @@ describe("session overview", () => {
     await waitFor(() => expect(screen.getByTestId("session-list-range-filter")).toBeTruthy());
     fireEvent.click(screen.getByTestId("list-range-this_month"));
     await waitFor(() =>
-      expect(
-        screen.getByTestId("list-range-this_month").getAttribute("aria-pressed"),
-      ).toBe("true"),
+      expect(screen.getByTestId("list-range-this_month").getAttribute("aria-pressed")).toBe("true"),
     );
     cleanup();
     renderOverview();

@@ -105,9 +105,7 @@ export function mapSessionRow(session: ClassroomSessionResponse): SessionRow {
   };
 }
 
-export function mapRecurrenceRow(
-  row: ClassroomScheduleRecurrenceResponse,
-): RecurrenceRow {
+export function mapRecurrenceRow(row: ClassroomScheduleRecurrenceResponse): RecurrenceRow {
   return {
     id: row.id,
     classroomId: row.classroomId,
@@ -120,9 +118,7 @@ export function mapRecurrenceRow(
   };
 }
 
-export function mapAttendanceRow(
-  row: ClassroomSessionAttendanceResponse,
-): AttendanceRow {
+export function mapAttendanceRow(row: ClassroomSessionAttendanceResponse): AttendanceRow {
   return {
     id: row.id,
     sessionId: row.sessionId,
@@ -237,15 +233,10 @@ export async function listSessions(
   // BaseQuery currently drops filter conditions from the list query; keep the
   // UI honest by applying the same inclusive civil window client-side.
   if (!range) return rows;
-  return rows.filter(
-    (row) => row.sessionDate >= range.from && row.sessionDate <= range.to,
-  );
+  return rows.filter((row) => row.sessionDate >= range.from && row.sessionDate <= range.to);
 }
 
-export async function fetchSession(
-  classroomId: string,
-  sessionId: string,
-): Promise<SessionRow> {
+export async function fetchSession(classroomId: string, sessionId: string): Promise<SessionRow> {
   const result = await getClassroomSessionById({
     path: { classroomId, sessionId },
     throwOnError: true,
@@ -309,9 +300,7 @@ export async function listRecurrences(classroomId: string): Promise<RecurrenceRo
     path: { classroomId },
     throwOnError: true,
   });
-  return (result.data ?? [])
-    .filter((row) => !row.deletedDate)
-    .map(mapRecurrenceRow);
+  return (result.data ?? []).filter((row) => !row.deletedDate).map(mapRecurrenceRow);
 }
 
 export async function createRecurrence(
@@ -393,11 +382,13 @@ export async function saveAttendanceStatuses(
         })
       : { data: [] as ClassroomSessionAttendanceResponse[] };
   for (const mark of toUpdate) {
+    const attendanceId = mark.existingId;
+    if (!attendanceId) continue;
     await updateClassroomSessionAttendance({
       path: {
         classroomId,
         sessionId,
-        attendanceId: mark.existingId!,
+        attendanceId,
       },
       body: attendanceStatusBody(mark.status),
       throwOnError: true,
@@ -409,9 +400,7 @@ export async function saveAttendanceStatuses(
   return (created.data ?? []).map(mapAttendanceRow);
 }
 
-export async function listActiveMembersForAttendance(
-  classroomId: string,
-): Promise<MemberPick[]> {
+export async function listActiveMembersForAttendance(classroomId: string): Promise<MemberPick[]> {
   const result = await getAllClassroomMembers({
     path: { classroomId },
     throwOnError: true,

@@ -1,10 +1,10 @@
+import type { SessionDateRange } from "./session-api";
 import {
   DEFAULT_SESSION_STATUS_FILTER,
   type SessionBucket,
   type SessionStatusFilter,
 } from "./session-buckets";
-import type { SessionDateRange } from "./session-api";
-import { rangeForPreset, type ListRangePreset } from "./session-list-range";
+import { type ListRangePreset, rangeForPreset } from "./session-list-range";
 
 export type { ListRangePreset } from "./session-list-range";
 
@@ -65,7 +65,9 @@ function isListGroupsOpen(value: unknown): value is ListGroupsOpen {
 }
 
 /** Resolve stored preset → civil window (named presets follow the current week/month). */
-export function listRangeFromPrefs(prefs: Pick<SessionOverviewPrefs, "listPreset" | "listRange">): SessionDateRange {
+export function listRangeFromPrefs(
+  prefs: Pick<SessionOverviewPrefs, "listPreset" | "listRange">,
+): SessionDateRange {
   if (prefs.listPreset === "custom") return prefs.listRange;
   return rangeForPreset(prefs.listPreset);
 }
@@ -111,10 +113,7 @@ export function readSessionOverviewPrefs(classroomId: string): SessionOverviewPr
   }
 }
 
-export function writeSessionOverviewPrefs(
-  classroomId: string,
-  prefs: SessionOverviewPrefs,
-): void {
+export function writeSessionOverviewPrefs(classroomId: string, prefs: SessionOverviewPrefs): void {
   if (typeof localStorage === "undefined") return;
   try {
     localStorage.setItem(storageKey(classroomId), JSON.stringify(prefs));
