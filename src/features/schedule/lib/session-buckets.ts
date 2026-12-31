@@ -1,5 +1,4 @@
 import type { ClassroomSessionStatus, ClassroomSessionType } from "@/generated/types.gen";
-import { civilDateInGmt7 } from "@/shared/lib/gmt7";
 import { sessionEndInstant, sessionStartInstant } from "./session-time";
 
 export type SessionLike = {
@@ -31,11 +30,6 @@ export function classifySession(session: SessionLike, nowMs: number): SessionBuc
   if (nowMs < start) return "upcoming";
   if (nowMs <= end) return "active";
   return "past";
-}
-
-/** YYYY-MM of a civil date (GMT+7 session date string). */
-export function civilYearMonth(sessionDate: string): string {
-  return sessionDate.slice(0, 7);
 }
 
 export function sessionTypeLabel(type: ClassroomSessionType | undefined): string {
@@ -109,14 +103,13 @@ export function sessionStatusBadgeClass(status: ClassroomSessionStatus): string 
 
 /**
  * FR4.1 — at most `limit` sessions, Active then Upcoming then Past.
- * Upcoming is limited to the current GMT+7 civil month.
+ * The date window is the caller's: every session passed in is eligible.
  */
 export function overviewBuckets(
   sessions: SessionLike[],
   nowMs: number,
   limit = 10,
 ): Record<SessionBucket, SessionLike[]> {
-  const currentYm = civilYearMonth(civilDateInGmt7(new Date(nowMs)));
   const sorted = [...sessions].sort(compareSessionStart);
   const raw: Record<SessionBucket, SessionLike[]> = {
     upcoming: [],
@@ -124,11 +117,7 @@ export function overviewBuckets(
     past: [],
   };
   for (const session of sorted) {
-    const bucket = classifySession(session, nowMs);
-    if (bucket === "upcoming" && civilYearMonth(session.sessionDate) !== currentYm) {
-      continue;
-    }
-    raw[bucket].push(session);
+    raw[classifySession(session, nowMs)].push(session);
   }
   let remaining = limit;
   const take = (list: SessionLike[]) => {

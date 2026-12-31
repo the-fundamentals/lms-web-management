@@ -69,7 +69,7 @@ describe("session buckets", () => {
     expect(buckets.active.length + buckets.upcoming.length + buckets.past.length).toBe(10);
   });
 
-  it("upcoming only includes the current GMT+7 month", () => {
+  it("upcoming includes sessions beyond the current month", () => {
     const now = Date.parse(sessionStartInstant("2026-07-19", "08:00:00"));
     const buckets = overviewBuckets(
       [
@@ -79,7 +79,7 @@ describe("session buckets", () => {
       now,
       10,
     );
-    expect(buckets.upcoming.map((s) => s.id)).toEqual(["this-month"]);
+    expect(buckets.upcoming.map((s) => s.id)).toEqual(["this-month", "next-month"]);
   });
 
   it("session chip classes encode status", () => {
