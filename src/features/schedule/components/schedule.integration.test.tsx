@@ -70,20 +70,10 @@ vi.mock("@/shared/api/query-client", () => ({
   queryClient: { invalidateQueries: vi.fn(async () => undefined) },
 }));
 
-function upcomingCivilThisMonth(): string {
-  // Civil GMT+7 "today" + 1 day, clamped into this month so Upcoming list includes it.
-  const shifted = new Date(Date.now() + 7 * 60 * 60 * 1000 + 24 * 60 * 60 * 1000);
-  const y = shifted.getUTCFullYear();
-  const m = String(shifted.getUTCMonth() + 1).padStart(2, "0");
-  const lastDay = new Date(Date.UTC(y, shifted.getUTCMonth() + 1, 0)).getUTCDate();
-  const d = Math.min(shifted.getUTCDate(), lastDay);
-  return `${y}-${m}-${String(d).padStart(2, "0")}`;
-}
-
 const createdSession = {
   id: "s1",
   classroomId: "c1",
-  sessionDate: upcomingCivilThisMonth(),
+  sessionDate: "2026-11-13",
   startTime: "09:00:00",
   endTime: "10:00:00",
   status: "OPEN" as const,
@@ -103,8 +93,14 @@ describe("schedule integration", () => {
     updateClassroomSessionAttendance.mockReset();
     getAllClassroomMembers.mockReset();
     navigate.mockReset();
+    // Pin "today" so the fixture session stays upcoming on any run date.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-12T03:00:00Z"));
   });
-  afterEach(() => cleanup());
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+  });
 
   it("create session then overview lists it; no tokens in document", async () => {
     createClassroomSession.mockResolvedValue({ data: createdSession });

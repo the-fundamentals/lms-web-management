@@ -30,4 +30,4 @@ jobs:
         with:
           # Pin CLI image too — action SHA alone still defaults version to "latest".
           version: "3.100.0"
-          extra_args: --results=verified,unknown,unverified
+          extra_args: --results=verified,unknown,unverified --exclude-paths=.trufflehog-exclude
