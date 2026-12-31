@@ -71,8 +71,6 @@ jobs:
 
   deploy-dev-approval-gate:
     name: 🔒 Dev Approval Gate
-    # Main branch only
-    if: github.ref == 'refs/heads/main'
     needs: build-and-test
     runs-on: ubuntu-latest
     environment: dev-approval-gate
@@ -81,8 +79,6 @@ jobs:
 
   deploy-dev:
     name: 🚀 Deploy Dev
-    # Main branch only
-    if: github.ref == 'refs/heads/main'
     needs: [build-and-test, deploy-dev-approval-gate]
     runs-on: ubuntu-latest
     environment: dev
