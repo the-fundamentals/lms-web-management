@@ -16,6 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -39,5 +40,156 @@ jobs:
       - name: Test
         run: bun run test
 
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.2.0
+        with:
+          aws-region: ${{ vars.AWS_REGION }}
+          role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
+
+      # Vite bakes these into the bundle, so they are public values, not secrets.
+      - name: Load build settings from SSM
+        run: |
+          aws ssm get-parameters-by-path \
+            --path /lms/dev/web-management \
+            --query "Parameters[].[Name,Value]" \
+            --output text |
+            while IFS=$'\t' read -r name value; do
+              echo "${name##*/}=$value" >> "$GITHUB_ENV"
+            done
+
       - name: Build
         run: bun run build
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-output
+          path: dist/
+          retention-days: 3
+          if-no-files-found: error
+
+  deploy-dev-approval-gate:
+    name: 🔒 Dev Approval Gate
+    # Main branch only
+    if: github.ref == 'refs/heads/main'
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    environment: dev-approval-gate
+    steps:
+      - run: echo "Dev deployment approved"
+
+  deploy-dev:
+    name: 🚀 Deploy Dev
+    # Main branch only
+    if: github.ref == 'refs/heads/main'
+    needs: [build-and-test, deploy-dev-approval-gate]
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    env:
+      AMPLIFY_BRANCH: dev
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: build-output
+          path: dist
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.2.0
+        with:
+          aws-region: ${{ vars.AWS_REGION }}
+          role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
+
+      - name: Fetch Amplify App ID
+        id: amplify
+        env:
+          APP_ID_PARAM: ${{ vars.WEB_AWS_AMPLIFY_ID }}
+        run: |
+          APP_ID=$(aws ssm get-parameter \
+            --name "$APP_ID_PARAM" \
+            --query Parameter.Value \
+            --output text)
+          echo "app_id=$APP_ID" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy to Amplify
+        id: deploy
+        env:
+          APP_ID: ${{ steps.amplify.outputs.app_id }}
+        run: |
+          # Amplify expects the files at the root of the zip, not inside dist/.
+          (cd dist && zip -qr ../dist.zip .)
+
+          DEPLOYMENT=$(aws amplify create-deployment \
+            --app-id "$APP_ID" \
+            --branch-name "$AMPLIFY_BRANCH" \
+            --output json)
+          JOB_ID=$(jq -r .jobId <<< "$DEPLOYMENT")
+          echo "job_id=$JOB_ID" >> "$GITHUB_OUTPUT"
+
+          curl --fail --silent --show-error \
+            --upload-file dist.zip "$(jq -r .zipUploadUrl <<< "$DEPLOYMENT")"
+
+          aws amplify start-deployment \
+            --app-id "$APP_ID" \
+            --branch-name "$AMPLIFY_BRANCH" \
+            --job-id "$JOB_ID"
+
+          # Wait for the result so a failed deployment fails this job.
+          for _ in $(seq 60); do
+            STATUS=$(aws amplify get-job \
+              --app-id "$APP_ID" \
+              --branch-name "$AMPLIFY_BRANCH" \
+              --job-id "$JOB_ID" \
+              --query job.summary.status \
+              --output text)
+            echo "Deployment status: $STATUS"
+            case "$STATUS" in
+              SUCCEED)
+                exit 0
+                ;;
+              FAILED | CANCELLED) exit 1 ;;
+            esac
+            sleep 5
+          done
+          echo "::error::Timed out waiting for the deployment."
+          exit 1
+
+      - name: Write deployment summary
+        if: always()
+        env:
+          RESULT: ${{ job.status }}
+          APP_ID: ${{ steps.amplify.outputs.app_id }}
+          JOB_ID: ${{ steps.deploy.outputs.job_id }}
+          REGION: ${{ vars.AWS_REGION }}
+        run: |
+          case "$RESULT" in
+            success) icon="🟢"; alert="TIP"; verdict="Your site is live." ;;
+            cancelled) icon="⚪"; alert="WARNING"; verdict="Deployment cancelled. Check Amplify before relying on the site." ;;
+            *) icon="🔴"; alert="CAUTION"; verdict="Deployment failed. Check the job log above." ;;
+          esac
+
+          {
+            echo "## 🚀 Amplify deployment"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            echo "| **Result** | $icon \`$RESULT\` |"
+            echo "| **Branch** | \`$AMPLIFY_BRANCH\` |"
+            echo "| **Commit** | \`${GITHUB_SHA::7}\` by @$GITHUB_ACTOR |"
+            echo "| **Region** | \`$REGION\` |"
+            if [[ -n "$APP_ID" ]]; then
+              console="https://$REGION.console.aws.amazon.com/amplify/apps/$APP_ID/branches/$AMPLIFY_BRANCH/deployments"
+              echo "| **App** | [\`$APP_ID\`]($console) |"
+            fi
+            if [[ -n "$JOB_ID" ]]; then
+              echo "| **Job** | \`$JOB_ID\` |"
+            fi
+            echo
+            echo "> [!$alert]"
+            echo "> $verdict"
+            if [[ "$RESULT" == "success" ]]; then
+              echo
+              echo "### 🔗 [Open the site](https://$AMPLIFY_BRANCH.$APP_ID.amplifyapp.com)"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
