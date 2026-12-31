@@ -1,0 +1,12 @@
+{
+  "name": "lms-web-management",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "bun install --frozen-lockfile",
+    "build": "bun run build",
+    "output_directory": "dist"
+  }
+}
