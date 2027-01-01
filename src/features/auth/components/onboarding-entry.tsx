@@ -8,9 +8,7 @@ import { OnboardingScreen } from "./name-form";
 import { SignInScreen } from "./sign-in-screen";
 
 type Phase =
-  | { kind: "pending" }
-  | { kind: "failed"; error: unknown }
-  | { kind: "ready"; result: ProfileRead };
+  { kind: "pending" } | { kind: "failed"; error: unknown } | { kind: "ready"; result: ProfileRead };
 
 // Session wiring stays in the feature. Route files only render this screen (R-06).
 export function OnboardingEntry({ onSignIn }: { onSignIn?: () => void } = {}) {

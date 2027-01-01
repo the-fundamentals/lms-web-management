@@ -26,7 +26,7 @@ jobs:
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        # Reads packageManager from package.json (bun@1.4.2) when bun-version omitted.
+        # Reads packageManager from package.json (bun@1.4.5) when bun-version omitted.
 
       - name: Install dependencies
         run: bun install --frozen-lockfile

@@ -39,8 +39,7 @@ function formatAttendedStamp(raw: string): string | null {
 }
 
 export type InvoiceLineDescriptionView =
-  | { kind: "plain"; text: string }
-  | { kind: "attended"; label: string; stamps: string[] };
+  { kind: "plain"; text: string } | { kind: "attended"; label: string; stamps: string[] };
 
 /**
  * If the line description embeds ISO timestamps (e.g. attended dates), extract and
