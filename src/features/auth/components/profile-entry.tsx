@@ -7,9 +7,7 @@ import { OnboardingScreen } from "./name-form";
 import { SignInScreen } from "./sign-in-screen";
 
 type Phase =
-  | { kind: "pending" }
-  | { kind: "failed"; error: unknown }
-  | { kind: "ready"; result: ProfileRead };
+  { kind: "pending" } | { kind: "failed"; error: unknown } | { kind: "ready"; result: ProfileRead };
 
 // The name form is part of this feature. This gate renders it for a missing profile and does not import another feature.
 export function ProfileEntry({ onSignIn = () => undefined }: { onSignIn?: () => void }) {
